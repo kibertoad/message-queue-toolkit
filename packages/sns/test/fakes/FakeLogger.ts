@@ -1,4 +1,4 @@
-import type { CommonLogger } from '@lokalise/node-core'
+import type { CommonLogger } from '@lokalise/observability'
 import type pino from 'pino'
 import type { Bindings, ChildLoggerOptions } from 'pino'
 
@@ -11,10 +11,6 @@ export class FakeLogger implements CommonLogger {
 
   constructor(level: pino.LevelWithSilentOrString = 'debug') {
     this.level = level
-  }
-
-  get msgPrefix(): string | undefined {
-    return undefined
   }
 
   debug(obj: unknown) {
@@ -43,10 +39,5 @@ export class FakeLogger implements CommonLogger {
   // Child has no effect for FakeLogger
   child(_bindings: Bindings, _options?: ChildLoggerOptions): CommonLogger {
     return this
-  }
-
-  isLevelEnabled(_level: string): boolean {
-    // For FakeLogger we want to track all logs
-    return true
   }
 }

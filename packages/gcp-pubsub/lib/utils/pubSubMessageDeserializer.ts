@@ -1,4 +1,5 @@
-import type { Either, ErrorResolver } from '@lokalise/node-core'
+import type { Either } from '@lokalise/node-core'
+import type { ErrorResolver } from '@message-queue-toolkit/core'
 import { isMessageError, type MessageInvalidFormatError } from '@message-queue-toolkit/core'
 import type { PubSubMessage } from '../types/MessageTypes.ts'
 import { readPubSubMessage } from './pubSubMessageReader.ts'

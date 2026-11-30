@@ -1,4 +1,4 @@
-import type { TransactionObservabilityManager } from '@lokalise/node-core'
+import type { TransactionObservabilityManager } from '@lokalise/observability'
 
 export class FakeTransactionObservabilityManager implements TransactionObservabilityManager {
   start() {}

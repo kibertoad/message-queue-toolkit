@@ -2,8 +2,9 @@ import { S3 } from '@aws-sdk/client-s3'
 import { SNSClient } from '@aws-sdk/client-sns'
 import { SQSClient } from '@aws-sdk/client-sqs'
 import { STSClient } from '@aws-sdk/client-sts'
-import type { CommonLogger, ErrorReporter, ErrorResolver } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type {
+  ErrorResolver,
   MessageMetricsManager,
   TransactionObservabilityManager,
 } from '@message-queue-toolkit/core'

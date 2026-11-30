@@ -5,7 +5,7 @@
     "license": "MIT",
     "description": "SQS adapter for message-queue-toolkit",
     "engines": {
-        "node": ">=22.0.0"
+        "node": ">=24.13.1"
     },
     "maintainers": [
         {
@@ -33,11 +33,12 @@
     },
     "dependencies": {
         "@lokalise/node-core": "^14.12.0",
+        "@lokalise/observability": "^1.0.0",
         "sqs-consumer": "^15.0.4"
     },
     "peerDependencies": {
         "@aws-sdk/client-sqs": "^3.1093.0",
-        "@message-queue-toolkit/core": ">=26.0.0",
+        "@message-queue-toolkit/core": ">=28.0.0",
         "zod": "^4.5.0"
     },
     "devDependencies": {

@@ -13,7 +13,7 @@ import {
   SetQueueAttributesCommand,
 } from '@aws-sdk/client-sqs'
 import type { Either } from '@lokalise/node-core'
-import { globalLogger } from '@lokalise/node-core'
+import { globalLogger } from '@lokalise/observability'
 import { isShallowSubset, waitAndRetry } from '@message-queue-toolkit/core'
 import type { ExtraSQSCreationParams, SQSQueueLocatorType } from '../sqs/AbstractSqsService.ts'
 import {

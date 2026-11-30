@@ -4,8 +4,8 @@ import {
   SendMessageCommand,
   SetQueueAttributesCommand,
 } from '@aws-sdk/client-sqs'
-import type { Either, ErrorResolver } from '@lokalise/node-core'
-import type { ProcessedMessageMetadata } from '@message-queue-toolkit/core'
+import type { Either } from '@lokalise/node-core'
+import type { ErrorResolver, ProcessedMessageMetadata } from '@message-queue-toolkit/core'
 import {
   type BarrierResult,
   type DeadLetterQueueOptions,

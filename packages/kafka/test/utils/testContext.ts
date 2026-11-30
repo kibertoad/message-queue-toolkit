@@ -4,7 +4,7 @@ import {
   type ErrorReporter,
   globalLogger,
   type TransactionObservabilityManager,
-} from '@lokalise/node-core'
+} from '@lokalise/observability'
 import type { MessageMetricsManager } from '@message-queue-toolkit/core'
 import { Admin } from '@platformatic/kafka'
 import {

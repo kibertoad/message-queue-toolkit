@@ -31,7 +31,7 @@
         "@message-queue-toolkit/kafka": "file:../../kafka",
         "@message-queue-toolkit/core": "file:../../core",
         "@message-queue-toolkit/schemas": "file:../../schemas",
-        "@lokalise/node-core": "^14.8.1",
+        "@lokalise/observability": "^1.0.0",
         "@platformatic/dynamic-buffer": "^0.4.0",
         "@platformatic/kafka": "2.9.0",
         "pg": "^8.22.0",

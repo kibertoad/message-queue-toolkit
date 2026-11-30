@@ -1,7 +1,8 @@
 import { S3 } from '@aws-sdk/client-s3'
 import { SQSClient } from '@aws-sdk/client-sqs'
-import type { CommonLogger, ErrorReporter, ErrorResolver } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type {
+  ErrorResolver,
   MessageMetricsManager,
   TransactionObservabilityManager,
 } from '@message-queue-toolkit/core'

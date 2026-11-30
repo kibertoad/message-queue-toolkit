@@ -1,4 +1,3 @@
-import { stringValueSerializer } from '@lokalise/node-core'
 import { safeJsonDeserializer } from './safeJsonDeserializer.ts'
 
 describe('safeJsonDeserializer', () => {
@@ -9,7 +8,7 @@ describe('safeJsonDeserializer', () => {
   })
 
   it('should return undefined for invalid JSON strings', () => {
-    const invalidJson = stringValueSerializer({ key: 'value' })
+    const invalidJson = '"{"key":"value"}"'
     const result = safeJsonDeserializer(invalidJson)
     expect(result).toBeUndefined()
   })

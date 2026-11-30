@@ -1,5 +1,6 @@
-import { type Either, type ErrorResolver, isError } from '@lokalise/node-core'
+import { type Either, isError } from '@lokalise/node-core'
 import type {
+  ErrorResolver,
   MessageInvalidFormatError,
   MessageValidationError,
   ProcessedMessageMetadata,

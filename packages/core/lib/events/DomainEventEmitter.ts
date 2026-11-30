@@ -1,14 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
+import { InternalError, isError } from '@lokalise/node-core'
 import {
   type CommonLogger,
   type ErrorReporter,
-  InternalError,
-  isError,
-  resolveGlobalErrorLogObject,
-  stringValueSerializer,
+  stringifyForLog,
   type TransactionObservabilityManager,
-} from '@lokalise/node-core'
+} from '@lokalise/observability'
 import type { ConsumerMessageMetadataType } from '@message-queue-toolkit/schemas'
 import { ZodError } from 'zod/v4'
 import type { MetadataFiller } from '../messages/MetadataFiller.ts'
@@ -336,7 +334,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
         }
 
         this.logger.error({
-          ...resolveGlobalErrorLogObject(error),
+          err: error,
           eventHandlerId: handler.eventHandlerId,
           'x-request-id': event.metadata?.correlationId,
           attempts: attempt,
@@ -384,7 +382,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
       if (typeof result !== 'boolean') {
         this.logger.error({
           eventHandlerId: handler.eventHandlerId,
-          result: stringValueSerializer(result),
+          result: stringifyForLog(result),
           msg: `isRetryable of event handler ${handler.eventHandlerId} did not return a boolean, not retrying`,
         })
         return false
@@ -393,7 +391,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
       return result
     } catch (predicateError) {
       this.logger.error({
-        ...resolveGlobalErrorLogObject(predicateError),
+        err: predicateError,
         eventHandlerId: handler.eventHandlerId,
         msg: `isRetryable of event handler ${handler.eventHandlerId} threw, not retrying`,
       })
@@ -432,14 +430,14 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
 
     const context = this.buildErrorContext(event, handler, attempts)
     this.logger.error({
-      ...resolveGlobalErrorLogObject(error),
+      err: error,
       ...context,
     })
     this.errorReporter?.report({
       error: isError(error)
         ? error
         : new Error(
-            `Event handler ${handler.eventHandlerId} threw a non-error value: ${stringValueSerializer(error)}`,
+            `Event handler ${handler.eventHandlerId} threw a non-error value: ${stringifyForLog(error)}`,
             { cause: error },
           ),
       context,
@@ -459,7 +457,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
       eventId: event.id,
       eventType: event.type,
       eventTimestamp: event.timestamp,
-      eventMetadata: stringValueSerializer(event.metadata),
+      eventMetadata: stringifyForLog(event.metadata),
       eventHandlerId: handler.eventHandlerId,
       'x-request-id': event.metadata?.correlationId,
       attempts,

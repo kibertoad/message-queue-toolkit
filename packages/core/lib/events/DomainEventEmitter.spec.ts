@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { InternalError, stringValueSerializer } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/node-core'
+import { stringifyForLog } from '@lokalise/observability'
 import type { CommonEventDefinitionPublisherSchemaType } from '@message-queue-toolkit/schemas'
 import type { AwilixContainer } from 'awilix'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -415,7 +416,7 @@ describe('DomainEventEmitter', () => {
         eventId: emittedEvent.id,
         eventType: 'entity.created',
         eventTimestamp: emittedEvent.timestamp,
-        eventMetadata: stringValueSerializer(emittedEvent.metadata),
+        eventMetadata: stringifyForLog(emittedEvent.metadata),
         eventHandlerId: 'ErroredFakeListener',
         'x-request-id': emittedEvent.metadata?.correlationId,
         attempts: 1,
@@ -425,8 +426,7 @@ describe('DomainEventEmitter', () => {
         context: expectedContext,
       })
       expect(logSpy).toHaveBeenCalledWith({
-        error: expect.anything(),
-        msg: 'ErroredFakeListener error',
+        err: expect.objectContaining({ message: 'ErroredFakeListener error' }),
         ...expectedContext,
       })
 
@@ -463,7 +463,7 @@ describe('DomainEventEmitter', () => {
 
       expect(reporterSpy).toHaveBeenCalledWith({
         error: expect.objectContaining({
-          message: 'Event handler ThrowingListener threw a non-error value: ""boom""',
+          message: 'Event handler ThrowingListener threw a non-error value: boom',
           cause: 'boom',
         }),
         context: expect.objectContaining({ eventHandlerId: 'ThrowingListener' }),

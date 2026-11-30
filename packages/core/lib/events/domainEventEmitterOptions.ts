@@ -1,9 +1,5 @@
-import {
-  copyWithoutUndefined,
-  InternalError,
-  isObject,
-  stringValueSerializer,
-} from '@lokalise/node-core'
+import { copyWithoutUndefined, InternalError, isObject } from '@lokalise/node-core'
+import { stringifyForLog } from '@lokalise/observability'
 
 /**
  * Upper bound for `maxRetries`. Retries are awaited by `dispose()`, so an unbounded budget would
@@ -75,7 +71,7 @@ export const resolveRegistrationOptions = (
 
   throw new InternalError({
     errorCode: 'INVALID_REGISTRATION_OPTIONS',
-    message: `registration options must be an object or a boolean, received ${stringValueSerializer(options)}`,
+    message: `registration options must be an object or a boolean, received ${stringifyForLog(options)}`,
   })
 }
 

@@ -1,4 +1,5 @@
-import { copyWithoutUndefined, InternalError, stringValueSerializer } from '@lokalise/node-core'
+import { copyWithoutUndefined, InternalError } from '@lokalise/node-core'
+import { stringifyForLog } from '@lokalise/observability'
 import { MessageSchemaContainer } from '@message-queue-toolkit/core'
 import {
   jsonSerializer,
@@ -124,7 +125,7 @@ export abstract class AbstractKafkaPublisher<
     } catch (error) {
       const errorDetails = {
         topic,
-        message: stringValueSerializer(message),
+        message: stringifyForLog(message),
       }
       this.handleError(error, errorDetails)
       throw new InternalError({

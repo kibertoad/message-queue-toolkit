@@ -3,12 +3,8 @@ import type { SNSClient, SubscribeCommandInput } from '@aws-sdk/client-sns'
 import { SetSubscriptionAttributesCommand, SubscribeCommand } from '@aws-sdk/client-sns'
 import type { CreateQueueCommandInput, SQSClient } from '@aws-sdk/client-sqs'
 import type { STSClient } from '@aws-sdk/client-sts'
-import {
-  type CommonLogger,
-  InternalError,
-  isError,
-  stringValueSerializer,
-} from '@lokalise/node-core'
+import { InternalError, isError } from '@lokalise/node-core'
+import { type CommonLogger, stringifyForLog } from '@lokalise/observability'
 import type { ExtraParams } from '@message-queue-toolkit/core'
 import type { ExtraSQSCreationParams } from '@message-queue-toolkit/sqs'
 import { assertQueue } from '@message-queue-toolkit/sqs'
@@ -93,7 +89,7 @@ async function resolveTopicArnToSubscribeTo(
   throw new InternalError({
     errorCode: 'invalid_topic_configuration',
     message: 'Invalid topic configuration provided, cannot resolve topic ARN',
-    details: { topicConfiguration: stringValueSerializer(topicConfiguration) },
+    details: { topicConfiguration: stringifyForLog(topicConfiguration) },
   })
 }
 

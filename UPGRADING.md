@@ -1,5 +1,60 @@
 # Upgrading Guide
 
+## Upgrading </br> `core` `27.x.x` -> `28.0.0` </br> `sqs` `27.x.x` -> `28.0.0` </br> `sns` `27.x.x` -> `28.0.0` </br> `amqp` `25.x.x` -> `26.0.0` </br> `gcp-pubsub` `4.x.x` -> `5.0.0` </br> `kafka` `2.x.x` -> `3.0.0`
+
+### Description of Breaking Changes
+
+- **Logging, error reporting and tracing types now come from `@lokalise/observability`** instead of
+  `@lokalise/node-core`: `CommonLogger`, `ErrorReporter` and `TransactionObservabilityManager`. The
+  injected dependencies keep their shape, so a `pino` logger, `app.log` or a logger typed with
+  node-core's `CommonLogger` can still be passed as `logger`, and existing error reporters and
+  transaction managers keep working.
+
+- **`logger` on the base classes is typed with the narrower `CommonLogger`.** It has the log methods,
+  `level` and `child`, but no `isLevelEnabled` and no `msgPrefix`. This affects the public `logger`
+  of every queue service built on `AbstractQueueService` (SQS, SNS, AMQP and Pub/Sub consumers and
+  publishers) and the protected `logger` of the Kafka consumers and publishers. A subclass that calls
+  `this.logger.isLevelEnabled()`, or passes `this.logger` where node-core's `CommonLogger` is
+  expected, no longer compiles.
+
+- **`ErrorResolver` is exported from `@message-queue-toolkit/core`.** Its shape is unchanged, and
+  `sqs`, `sns`, `amqp` and `gcp-pubsub` now import it from there, so their
+  `@message-queue-toolkit/core` peer range is now `>=28.0.0`.
+
+- **Log output changed.** Errors are logged under `err` instead of `error`, with the error's message
+  as `msg` when no other message is given. Values serialized for logs, such as `messageMetadata`,
+  `eventMetadata` and Kafka message payloads, are no longer wrapped in extra quotes. Kafka error
+  reports no longer repeat the serialized error in their `context`. Update log queries or alerts
+  that match on these fields.
+
+- **`pino` is now a peer dependency through `@lokalise/observability`** (`>=9.14.0`). npm and pnpm
+  install it automatically when it is missing.
+
+- **Minimum Node.js raised to `>=24.13.1`** in `core`, `sqs`, `sns`, `amqp`, `gcp-pubsub` and `kafka`,
+  the version `@lokalise/observability` requires.
+
+### Migration Steps
+
+Replace logger methods that are gone with the helper from `@lokalise/observability`:
+
+```diff
++import { isLevelEnabled } from '@lokalise/observability'
+
+-if (this.logger.isLevelEnabled('debug')) {
++if (isLevelEnabled(this.logger, 'debug')) {
+```
+
+Import the types from their new packages:
+
+```diff
+-import type { CommonLogger, ErrorReporter, ErrorResolver } from '@lokalise/node-core'
++import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
++import type { ErrorResolver } from '@message-queue-toolkit/core'
+```
+
+A test double implementing `CommonLogger` can drop `isLevelEnabled` and `msgPrefix`, or be replaced
+with `NoopLogger` from `@lokalise/observability`.
+
 ## Upgrading </br> `schemas` `8.0.0` -> `8.1.0`
 
 ### Description of Changes

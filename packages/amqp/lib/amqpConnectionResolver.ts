@@ -1,6 +1,6 @@
 import { setTimeout } from 'node:timers/promises'
+import { globalLogger } from '@lokalise/observability'
 
-import { globalLogger } from '@lokalise/node-core'
 import { type ChannelModel, connect } from 'amqplib'
 
 const CONNECT_RETRY_SECONDS = 10

@@ -1,5 +1,6 @@
 import { setTimeout } from 'node:timers/promises'
-import { type CommonLogger, type ErrorReporter, isError } from '@lokalise/node-core'
+import { isError } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import { NO_TIMEOUT, type StartupResourcePollingConfig } from '../types/queueOptionsTypes.ts'
 
 const DEFAULT_POLLING_INTERVAL_MS = 5000

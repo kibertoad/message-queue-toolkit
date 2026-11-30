@@ -1,7 +1,8 @@
 import { PubSub } from '@google-cloud/pubsub'
 import { Storage } from '@google-cloud/storage'
-import type { CommonLogger, ErrorReporter, ErrorResolver } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type {
+  ErrorResolver,
   MessageMetricsManager,
   TransactionObservabilityManager,
 } from '@message-queue-toolkit/core'

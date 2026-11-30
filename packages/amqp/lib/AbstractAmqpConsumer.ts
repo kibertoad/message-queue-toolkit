@@ -1,7 +1,8 @@
-import type { Either, ErrorResolver } from '@lokalise/node-core'
+import type { Either } from '@lokalise/node-core'
 import type {
   BarrierResult,
   DeadLetterQueueOptions,
+  ErrorResolver,
   MessageSchemaContainer,
   ParseMessageResult,
   PreHandlingOutputs,
