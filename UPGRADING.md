@@ -35,6 +35,13 @@
 
 ### Migration Steps
 
+The toolkit depends on `@lokalise/observability`, but code that imports from it, as in the examples
+below, needs it as its own dependency:
+
+```bash
+npm install @lokalise/observability
+```
+
 Replace logger methods that are gone with the helper from `@lokalise/observability`:
 
 ```diff
