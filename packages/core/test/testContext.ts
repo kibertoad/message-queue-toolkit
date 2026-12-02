@@ -3,7 +3,7 @@ import {
   type ErrorReporter,
   globalLogger,
   type TransactionObservabilityManager,
-} from '@lokalise/node-core'
+} from '@lokalise/observability'
 import { enrichMessageSchemaWithBase } from '@message-queue-toolkit/schemas'
 import { asClass, asFunction, createContainer, Lifetime, type Resolver } from 'awilix'
 import { AwilixManager } from 'awilix-manager'

@@ -1,7 +1,6 @@
 import { types } from 'node:util'
-
-import type { ErrorResolver } from '@lokalise/node-core'
 import { InternalError, isStandardizedError } from '@lokalise/node-core'
+import type { ErrorResolver } from '@message-queue-toolkit/core'
 import { MessageInvalidFormatError, MessageValidationError } from '@message-queue-toolkit/core'
 import { ZodError } from 'zod/v4'
 

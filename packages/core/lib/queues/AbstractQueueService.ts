@@ -5,14 +5,13 @@ import * as path from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { types } from 'node:util'
+import type { Either } from '@lokalise/node-core'
 import {
   type CommonLogger,
-  type Either,
   type ErrorReporter,
-  type ErrorResolver,
-  resolveGlobalErrorLogObject,
-  stringValueSerializer,
-} from '@lokalise/node-core'
+  isLevelEnabled,
+  stringifyForLog,
+} from '@lokalise/observability'
 import type { MakeRequired } from '@lokalise/universal-ts-utils/node'
 import {
   MESSAGE_DEDUPLICATION_OPTIONS_SCHEMA,
@@ -51,6 +50,7 @@ import { isDestroyable, isMultiPayloadStoreConfig } from '../payload-store/paylo
 import type { MessageProcessingResult } from '../types/MessageQueueTypes.ts'
 import type {
   DeletionConfig,
+  ErrorResolver,
   MessageMetricsManager,
   ProcessedMessageMetadata,
   QueueDependencies,
@@ -311,7 +311,7 @@ export abstract class AbstractQueueService<
       messageDeduplicationId: processedMessageMetadata.messageDeduplicationId,
       messageProcessingStartTimestamp: processedMessageMetadata.messageProcessingStartTimestamp,
       messageProcessingEndTimestamp: processedMessageMetadata.messageProcessingEndTimestamp,
-      messageMetadata: stringValueSerializer(processedMessageMetadata.messageMetadata),
+      messageMetadata: stringifyForLog(processedMessageMetadata.messageMetadata),
     }
 
     const resolvedMessageLog = this.resolveMessageLog(processedMessageMetadata)
@@ -326,9 +326,8 @@ export abstract class AbstractQueueService<
   }
 
   protected handleError(err: unknown, context?: Record<string, unknown>) {
-    const logObject = resolveGlobalErrorLogObject(err)
     this.logger.error({
-      ...logObject,
+      err,
       ...context,
     })
     if (types.isNativeError(err)) {
@@ -359,7 +358,7 @@ export abstract class AbstractQueueService<
       messageType,
     )
 
-    const debugMessageLoggingEnabled = this.logMessages && this.logger.isLevelEnabled('debug')
+    const debugMessageLoggingEnabled = this.logMessages && isLevelEnabled(this.logger, 'debug')
     if (!debugMessageLoggingEnabled && !this.messageMetricsManager) return
 
     const processedMessageMetadata = this.resolveProcessedMessageMetadata(

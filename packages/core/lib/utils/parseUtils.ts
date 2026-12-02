@@ -1,7 +1,8 @@
-import type { Either, ErrorResolver } from '@lokalise/node-core'
+import type { Either } from '@lokalise/node-core'
 import type { ZodSchema } from 'zod/v4'
 
 import type { MessageInvalidFormatError, MessageValidationError } from '../errors/Errors.ts'
+import type { ErrorResolver } from '../types/queueOptionsTypes.ts'
 
 export type ParseMessageResult<T> = {
   originalMessage: T

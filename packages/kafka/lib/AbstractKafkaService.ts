@@ -1,10 +1,5 @@
-import {
-  type CommonLogger,
-  type ErrorReporter,
-  isError,
-  resolveGlobalErrorLogObject,
-  stringValueSerializer,
-} from '@lokalise/node-core'
+import { isError } from '@lokalise/node-core'
+import { type CommonLogger, type ErrorReporter, stringifyForLog } from '@lokalise/observability'
 import type { MakeRequired, MayOmit } from '@lokalise/universal-ts-utils/node'
 import {
   type HandlerSpy,
@@ -102,7 +97,7 @@ export abstract class AbstractKafkaService<
     if (this.options.logMessages) {
       this.logger.debug(
         {
-          message: stringValueSerializer(message.value),
+          message: stringifyForLog(message.value),
           topic: message.topic,
           processingResult,
           messageId,
@@ -126,12 +121,7 @@ export abstract class AbstractKafkaService<
   }
 
   protected handleError(error: unknown, context: Record<string, unknown> = {}): void {
-    const resolvedErrorLog = resolveGlobalErrorLogObject(error)
-    this.logger.error({ ...resolvedErrorLog, ...context })
-    if (isError(error))
-      this.errorReporter.report({
-        error,
-        context: { ...context, error: resolvedErrorLog.error },
-      })
+    this.logger.error({ err: error, ...context })
+    if (isError(error)) this.errorReporter.report({ error, context })
   }
 }

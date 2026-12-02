@@ -1,14 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
 import { setTimeout } from 'node:timers/promises'
-import {
-  copyWithoutUndefined,
-  InternalError,
-  isError,
-  resolveGlobalErrorLogObject,
-  stringValueSerializer,
-  type TransactionObservabilityManager,
-} from '@lokalise/node-core'
+import { copyWithoutUndefined, InternalError, isError } from '@lokalise/node-core'
+import { stringifyForLog, type TransactionObservabilityManager } from '@lokalise/observability'
 import type {
   MessageProcessingResult,
   QueueConsumerDependencies,
@@ -321,12 +315,12 @@ export abstract class AbstractKafkaConsumer<
         await this.consumer.close()
       } catch (err) {
         // Reporting error but not throwing further
-        const resolvedErrorLog = resolveGlobalErrorLogObject(err)
-        this.logger.warn(resolvedErrorLog, 'Error while closing Kafka consumer')
-        this.errorReporter.report({
-          error: isError(err) ? err : new Error('Unknown error while closing Kafka consumer'),
-          context: resolvedErrorLog,
-        })
+        this.logger.warn({ err }, 'Error while closing Kafka consumer')
+        this.errorReporter.report(
+          isError(err)
+            ? { error: err }
+            : { error: new Error('Unknown error while closing Kafka consumer'), context: { err } },
+        )
       }
       this.consumer = undefined
     } finally {
@@ -339,10 +333,7 @@ export abstract class AbstractKafkaConsumer<
     // already-being-replaced stream) must not start a second reconnect loop in parallel.
     if (this.isReconnecting) return
     this.isReconnecting = true
-    this.logger.info(
-      { error: resolveGlobalErrorLogObject(error) },
-      'Stream error detected, attempting to reconnect',
-    )
+    this.logger.info({ err: error }, 'Stream error detected, attempting to reconnect')
 
     for (let attempt = 0; attempt < MAX_RECONNECT_ATTEMPTS; attempt++) {
       try {
@@ -367,7 +358,7 @@ export abstract class AbstractKafkaConsumer<
           {
             attempt,
             maxAttempts: MAX_RECONNECT_ATTEMPTS,
-            error: resolveGlobalErrorLogObject(error),
+            err: error,
           },
           'Reconnect attempt failed',
         )
@@ -456,7 +447,7 @@ export abstract class AbstractKafkaConsumer<
       if (!parseResult.success) {
         this.handleError(parseResult.error, {
           topic: message.topic,
-          message: stringValueSerializer(message.value),
+          message: stringifyForLog(message.value),
         })
         this.handleMessageProcessed({
           message: message,
@@ -529,7 +520,7 @@ export abstract class AbstractKafkaConsumer<
     } catch (error) {
       const errorContext = Array.isArray(messageOrBatch)
         ? { batchSize: messageOrBatch.length }
-        : { message: stringValueSerializer(messageOrBatch.value) }
+        : { message: stringifyForLog(messageOrBatch.value) }
       this.handleError(error, { topic, ...errorContext })
     }
 

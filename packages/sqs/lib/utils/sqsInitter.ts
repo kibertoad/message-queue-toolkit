@@ -1,6 +1,6 @@
 import type { QueueAttributeName, SQSClient } from '@aws-sdk/client-sqs'
 import { SetQueueAttributesCommand, TagQueueCommand } from '@aws-sdk/client-sqs'
-import type { CommonLogger, ErrorReporter } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type { DeletionConfig } from '@message-queue-toolkit/core'
 import {
   isProduction,

@@ -96,7 +96,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [24.x, 26.x]
         package-name: ${{ fromJson(needs.changed-files-job.outputs.packages) }}
     uses: $/.github/workflows/ci.common.yml
     with:
@@ -110,7 +110,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [24.x, 26.x]
         package-name: ${{ fromJson(needs.changed-files-job.outputs.aws_packages) }}
         queue-backend: [fauxqs, localstack]
     uses: $/.github/workflows/ci.common.yml

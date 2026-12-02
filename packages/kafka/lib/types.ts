@@ -1,4 +1,4 @@
-import type { CommonLogger } from '@lokalise/node-core'
+import type { CommonLogger } from '@lokalise/observability'
 import type { QueueDependencies } from '@message-queue-toolkit/core'
 import type { ConnectionOptions, Message } from '@platformatic/kafka'
 import type { ZodSchema, z } from 'zod/v4'

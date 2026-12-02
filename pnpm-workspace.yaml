@@ -14,6 +14,9 @@ allowBuilds:
 # the exemption.
 minimumReleaseAgeExclude:
   - '@platformatic/kafka@2.16.0'
+  # First stable release of the package that replaces @lokalise/node-core's logging, error reporting
+  # and tracing contracts.
+  - '@lokalise/observability@1.0.0'
   # Kept on one AWS SDK line across the workspace. Mixed versions resolve duplicate
   # `@aws-sdk/core` and `@smithy/types` copies, which makes the SNS/SQS payload-store test types
   # mutually unassignable.

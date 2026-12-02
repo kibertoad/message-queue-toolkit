@@ -2,7 +2,7 @@ import type {
   CommonLogger,
   ErrorReporter,
   TransactionObservabilityManager,
-} from '@lokalise/node-core'
+} from '@lokalise/observability'
 import type { ZodSchema } from 'zod/v4'
 
 import type { PublicHandlerSpy } from '../queues/HandlerSpy.ts'

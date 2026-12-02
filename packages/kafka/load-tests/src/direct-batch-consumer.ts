@@ -1,5 +1,5 @@
+import { globalLogger } from '@lokalise/observability'
 import { randomUUID } from 'node:crypto'
-import { globalLogger } from '@lokalise/node-core'
 import type { KafkaConsumerDependencies } from '@message-queue-toolkit/kafka'
 import {
   AbstractKafkaConsumer,

@@ -1,5 +1,5 @@
+import { globalLogger } from '@lokalise/observability'
 import { randomUUID } from 'node:crypto'
-import { globalLogger } from '@lokalise/node-core'
 import { AbstractKafkaPublisher, type KafkaDependencies } from '@message-queue-toolkit/kafka'
 import { config } from './config.ts'
 import { DIRECT_TOPICS_CONFIG } from './direct-schemas.ts'

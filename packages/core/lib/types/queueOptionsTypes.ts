@@ -1,4 +1,5 @@
-import type { CommonLogger, ErrorReporter, ErrorResolver } from '@lokalise/node-core'
+import type { InternalError } from '@lokalise/node-core'
+import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type { ZodSchema } from 'zod/v4'
 import type { MessageCodecRegistration } from '../codec/messageCodec.ts'
 import type { MessageDeduplicationConfig } from '../message-deduplication/messageDeduplicationTypes.ts'
@@ -76,6 +77,13 @@ export interface MessageMetricsManager<MessagePayloadSchemas extends object = ob
    * @param metadata - contains basic message processing metadata including processing result and time, as well as the whole message object
    */
   registerProcessedMessage(metadata: ProcessedMessageMetadata<MessagePayloadSchemas>): void
+}
+
+/**
+ * Generic interface for resolving specific kind of errors based on something that was thrown during execution
+ */
+export type ErrorResolver = {
+  processError: (thrownError: unknown) => InternalError
 }
 
 export type QueueConsumerDependencies = {

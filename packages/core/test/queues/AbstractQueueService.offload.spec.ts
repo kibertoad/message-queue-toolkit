@@ -9,7 +9,8 @@
  * present-on-offloaded, regardless of which `messageTypeResolver` mode (or absence) is
  * configured. Otherwise large messages get silently dropped by SNS subscription filters.
  */
-import type { CommonLogger, Either, ErrorReporter } from '@lokalise/node-core'
+import type { Either } from '@lokalise/node-core'
+import { type ErrorReporter, NoopLogger } from '@lokalise/observability'
 import { describe, expect, it } from 'vitest'
 import type { ZodSchema } from 'zod/v4'
 import type { MessageInvalidFormatError, MessageValidationError } from '../../lib/errors/Errors.ts'
@@ -62,17 +63,7 @@ class TestQueueService extends AbstractQueueService<
   }
 }
 
-const noopLogger: CommonLogger = {
-  level: 'silent',
-  fatal: () => undefined,
-  error: () => undefined,
-  warn: () => undefined,
-  info: () => undefined,
-  debug: () => undefined,
-  trace: () => undefined,
-  silent: () => undefined,
-  child: () => noopLogger,
-} as unknown as CommonLogger
+const noopLogger = new NoopLogger()
 
 const noopReporter: ErrorReporter = { report: () => undefined }
 

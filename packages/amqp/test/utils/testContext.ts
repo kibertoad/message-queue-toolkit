@@ -1,10 +1,6 @@
-import {
-  type CommonLogger,
-  type ErrorReporter,
-  type ErrorResolver,
-  globalLogger,
-} from '@lokalise/node-core'
+import { type CommonLogger, type ErrorReporter, globalLogger } from '@lokalise/observability'
 import type {
+  ErrorResolver,
   MessageMetricsManager,
   TransactionObservabilityManager,
 } from '@message-queue-toolkit/core'
