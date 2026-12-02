@@ -1,6 +1,6 @@
 {
     "name": "@message-queue-toolkit/amqp",
-    "version": "25.0.2",
+    "version": "26.0.0",
     "engines": {
         "node": ">=24.13.1"
     },
