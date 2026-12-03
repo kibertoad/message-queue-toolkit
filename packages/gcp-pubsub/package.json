@@ -49,7 +49,7 @@
         "@message-queue-toolkit/gcs-payload-store": "workspace:*",
         "@message-queue-toolkit/redis-message-deduplication-store": "*",
         "@message-queue-toolkit/schemas": "*",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "@vitest/coverage-v8": "^5.1.2",
         "awilix": "^14.0.0",
         "awilix-manager": "^7.2.0",

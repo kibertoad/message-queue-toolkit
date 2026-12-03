@@ -39,7 +39,7 @@
         "@lokalise/tsconfig": "^5.0.0",
         "@message-queue-toolkit/core": "workspace:*",
         "@message-queue-toolkit/schemas": "workspace:*",
-        "@types/node": "^26.6.6",
+        "@types/node": "^26.6.11",
         "@vitest/coverage-v8": "^5.1.2",
         "rimraf": "^6.1.4",
         "typescript": "^7.0.2",
