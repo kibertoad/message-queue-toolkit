@@ -490,8 +490,8 @@ importers:
         specifier: '>=7.0.0'
         version: 7.2.0(zod@4.6.7)
       sqs-consumer:
-        specifier: ^15.0.4
-        version: 15.0.4(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0)
+        specifier: ^15.0.5
+        version: 15.0.5(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0)
     devDependencies:
       '@aws-sdk/client-s3':
         specifier: ^3.1166.0
@@ -566,8 +566,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       sqs-consumer:
-        specifier: ^15.0.4
-        version: 15.0.4(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0)
+        specifier: ^15.0.5
+        version: 15.0.5(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0)
     devDependencies:
       '@aws-sdk/client-s3':
         specifier: ^3.1166.0
@@ -2306,11 +2306,11 @@ packages:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
 
-  sqs-consumer@15.0.4:
-    resolution: {integrity: sha512-uK28jPhcwN4UIDh0u7aNTzFjHirMNibAW0folnkHhL8e3RGAt3j5Mh/0rxqmxinzKCOq5SO4dtNCL/lySDpfbQ==}
+  sqs-consumer@15.0.5:
+    resolution: {integrity: sha512-MHnJejrtbT1MvjGUEcM6ZPlMgJNQrsP64gmsJS2cqEK6J0H8YyDH2rlYHf6KECSKkyKroI4UQSZGCYx7+xhpjQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@aws-sdk/client-sqs': ^3.1136.0
+      '@aws-sdk/client-sqs': ^3.1148.0
 
   standard-as-callback@2.1.0:
     resolution: {integrity: sha512-qoRRSyROncaz1z0mvYqIE4lCd9p2R90i6GxW3uZv5ucSu8tU7B5HXUP1gG8pVZsYNVaXjk8ClXHPttLyxAL48A==}
@@ -4271,7 +4271,7 @@ snapshots:
 
   split2@4.2.0: {}
 
-  sqs-consumer@15.0.4(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0):
+  sqs-consumer@15.0.5(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0):
     dependencies:
       '@aws-sdk/client-sqs': 3.1171.0
       debug: 4.4.3(supports-color@7.2.0)
