@@ -169,7 +169,7 @@ importers:
         version: link:../gcs-payload-store
       '@message-queue-toolkit/redis-message-deduplication-store':
         specifier: '*'
-        version: 3.0.0(@message-queue-toolkit/core@packages+core)(ioredis@5.11.1(supports-color@7.2.0))(supports-color@7.2.0)(zod@4.6.7)
+        version: 3.0.0(@message-queue-toolkit/core@packages+core)(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0)(zod@4.6.7)
       '@message-queue-toolkit/schemas':
         specifier: '*'
         version: 7.2.0(zod@4.6.7)
@@ -186,8 +186,8 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0(awilix@14.0.0)
       ioredis:
-        specifier: ^5.11.1
-        version: 5.11.1(supports-color@7.2.0)
+        specifier: ^6.1.0
+        version: 6.1.0(supports-color@7.2.0)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -330,7 +330,7 @@ importers:
     dependencies:
       '@lokalise/background-jobs-common':
         specifier: ^17.0.2
-        version: 17.0.2(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)
+        version: 17.0.2(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.1.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)
       '@supercharge/promise-pool':
         specifier: ^3.3.0
         version: 3.3.0
@@ -542,8 +542,8 @@ importers:
         specifier: ^2.15.0
         version: 2.15.0(typescript@7.0.2)
       ioredis:
-        specifier: ^5.11.1
-        version: 5.11.1(supports-color@7.2.0)
+        specifier: ^6.1.0
+        version: 6.1.0(supports-color@7.2.0)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -612,8 +612,8 @@ importers:
         specifier: ^2.15.0
         version: 2.15.0(typescript@7.0.2)
       ioredis:
-        specifier: ^5.11.1
-        version: 5.11.1(supports-color@7.2.0)
+        specifier: ^6.1.0
+        version: 6.1.0(supports-color@7.2.0)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -880,8 +880,8 @@ packages:
   '@ioredis/commands@1.5.1':
     resolution: {integrity: sha512-JH8ZL/ywcJyR9MmJ5BNqZllXNZQqQbnVZOqpPQqE1vHiFgAw4NHbvE0FOduNU8IX9babitBT46571OnPTT0Zcw==}
 
-  '@ioredis/commands@2.0.0':
-    resolution: {integrity: sha512-vrx0AE/T0h7cRZwfo1M39Cr+ZhZrkf0V8mQN75wucKCxCLD9l/VX6no3gFvrLqD1IlG/1LtzWovqEw3t0Vr9zg==}
+  '@ioredis/commands@2.4.0':
+    resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
@@ -1856,8 +1856,8 @@ packages:
     resolution: {integrity: sha512-ehuGcf94bQXhfagULNXrJdfnWO38v070jxSx/qE87Kjzmu2fU7ro5EFAb+OPituLqgfyuQaym5DlrNydW2sJ9A==}
     engines: {node: '>=12.22.0'}
 
-  ioredis@6.0.0:
-    resolution: {integrity: sha512-f+Dtubxfpf6KYFq7WVXJoOLn0bk4TJrMrN9SzeE+jrWrCWj7XX3fA6vkryafhADX+GMymRxgDJDOI33COkJc0w==}
+  ioredis@6.1.0:
+    resolution: {integrity: sha512-0ooWUoxEiWEcCA0FFBsmCnYHnjiFgWPQwA144NxpQzLIVkW20JUjAoKtMg+7spFn+6OAI68XwpcLcGKW5xe4UA==}
     engines: {node: '>=20.0.0'}
 
   ipaddr.js@2.5.0:
@@ -2979,7 +2979,7 @@ snapshots:
 
   '@ioredis/commands@1.5.1': {}
 
-  '@ioredis/commands@2.0.0': {}
+  '@ioredis/commands@2.4.0': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
 
@@ -2994,14 +2994,14 @@ snapshots:
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
-  '@lokalise/background-jobs-common@17.0.2(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)':
+  '@lokalise/background-jobs-common@17.0.2(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.1.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)':
     dependencies:
       '@lokalise/id-utils': 3.0.1
       '@lokalise/node-core': 14.12.0(zod@4.6.7)
       bullmq: 5.76.8(supports-color@7.2.0)
-      ioredis: 6.0.0(supports-color@7.2.0)
+      ioredis: 6.1.0(supports-color@7.2.0)
       pino: 10.3.1
-      redis-semaphore: 6.0.0(ioredis@6.0.0(supports-color@7.2.0))(supports-color@7.2.0)
+      redis-semaphore: 6.0.0(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0)
       toad-scheduler: 4.2.0
       ts-deepmerge: 8.0.0
       zod: 4.6.7
@@ -3037,12 +3037,12 @@ snapshots:
 
   '@lokalise/universal-ts-utils@4.12.0': {}
 
-  '@message-queue-toolkit/redis-message-deduplication-store@3.0.0(@message-queue-toolkit/core@packages+core)(ioredis@5.11.1(supports-color@7.2.0))(supports-color@7.2.0)(zod@4.6.7)':
+  '@message-queue-toolkit/redis-message-deduplication-store@3.0.0(@message-queue-toolkit/core@packages+core)(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
       '@lokalise/node-core': 14.12.0(zod@4.6.7)
       '@message-queue-toolkit/core': link:packages/core
-      ioredis: 5.11.1(supports-color@7.2.0)
-      redis-semaphore: 5.8.0(ioredis@5.11.1(supports-color@7.2.0))(supports-color@7.2.0)
+      ioredis: 6.1.0(supports-color@7.2.0)
+      redis-semaphore: 5.8.0(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
       - zod
@@ -3832,10 +3832,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ioredis@6.0.0(supports-color@7.2.0):
+  ioredis@6.1.0(supports-color@7.2.0):
     dependencies:
-      '@ioredis/commands': 2.0.0
-      cluster-key-slot: 1.1.1
+      '@ioredis/commands': 2.4.0
       debug: 4.4.3(supports-color@7.2.0)
       denque: 2.1.0
       redis-errors: 1.2.0
@@ -4169,11 +4168,11 @@ snapshots:
     dependencies:
       redis-errors: 1.2.0
 
-  redis-semaphore@5.8.0(ioredis@5.11.1(supports-color@7.2.0))(supports-color@7.2.0):
+  redis-semaphore@5.8.0(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
     optionalDependencies:
-      ioredis: 5.11.1(supports-color@7.2.0)
+      ioredis: 6.1.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -4185,11 +4184,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  redis-semaphore@6.0.0(ioredis@6.0.0(supports-color@7.2.0))(supports-color@7.2.0):
+  redis-semaphore@6.0.0(ioredis@6.1.0(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
     optionalDependencies:
-      ioredis: 6.0.0(supports-color@7.2.0)
+      ioredis: 6.1.0(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
