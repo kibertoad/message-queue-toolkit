@@ -28,8 +28,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -101,8 +101,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -156,8 +156,8 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(supports-color@7.2.0)
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -210,8 +210,8 @@ importers:
         specifier: ^8.4.0
         version: 8.4.0(supports-color@7.2.0)
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -253,8 +253,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -305,8 +305,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -342,8 +342,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -388,8 +388,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -421,8 +421,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -454,8 +454,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -509,8 +509,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -579,8 +579,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@lokalise/biome-config':
-        specifier: ^3.1.1
-        version: 3.1.1
+        specifier: ^5.0.0
+        version: 5.0.0(@biomejs/biome@2.5.15)
       '@lokalise/tsconfig':
         specifier: ^5.0.0
         version: 5.0.0
@@ -908,8 +908,10 @@ packages:
       toad-scheduler: ^4.2.0
       zod: '>=4.5.0 <5.0.0'
 
-  '@lokalise/biome-config@3.1.1':
-    resolution: {integrity: sha512-B0VeqoX/PeVOIEgZhmnOIAFo9w8MV+MRdDue6lO7LnIjNB92vz+0onRV0v4RY2oACXoxVS3B2CfIzLbBpmbpQQ==}
+  '@lokalise/biome-config@5.0.0':
+    resolution: {integrity: sha512-ZtK58OBgMnSV0Ix5qxBW/csTiZNEMEplEu0WBpemStaWue1bc5bLCnoWqbZE6598Z1vGlBnqq83TWGlw6T5NMA==}
+    peerDependencies:
+      '@biomejs/biome': ^2.6.4
 
   '@lokalise/id-utils@3.0.1':
     resolution: {integrity: sha512-XgqjroAQi1RAEi2bRvC/7Fc/jM9UpFL1i+Wi1dJLJ0RwwJU/5lNtqv6XnkcHEWIwMTwbGulqvp0yHaZ8biEsaA==}
@@ -3008,7 +3010,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@lokalise/biome-config@3.1.1': {}
+  '@lokalise/biome-config@5.0.0(@biomejs/biome@2.5.15)':
+    dependencies:
+      '@biomejs/biome': 2.5.15
 
   '@lokalise/id-utils@3.0.1':
     dependencies:
