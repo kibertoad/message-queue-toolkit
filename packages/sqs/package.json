@@ -55,7 +55,7 @@
         "@vitest/coverage-v8": "^5.1.2",
         "awilix": "^13.0.7",
         "awilix-manager": "^7.2.0",
-        "fauxqs": "^2.14.0",
+        "fauxqs": "^2.15.0",
         "ioredis": "^5.11.1",
         "rimraf": "^6.1.4",
         "typescript": "^7.0.2",

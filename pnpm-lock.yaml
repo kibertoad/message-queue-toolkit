@@ -436,8 +436,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       fauxqs:
-        specifier: ^2.14.0
-        version: 2.14.0(typescript@7.0.2)
+        specifier: ^2.15.0
+        version: 2.15.0(typescript@7.0.2)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -539,8 +539,8 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0(awilix@13.0.7)
       fauxqs:
-        specifier: ^2.14.0
-        version: 2.14.0(typescript@7.0.2)
+        specifier: ^2.15.0
+        version: 2.15.0(typescript@7.0.2)
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1(supports-color@7.2.0)
@@ -609,8 +609,8 @@ importers:
         specifier: ^7.2.0
         version: 7.2.0(awilix@13.0.7)
       fauxqs:
-        specifier: ^2.14.0
-        version: 2.14.0(typescript@7.0.2)
+        specifier: ^2.15.0
+        version: 2.15.0(typescript@7.0.2)
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1(supports-color@7.2.0)
@@ -1752,8 +1752,8 @@ packages:
   fastq@1.20.3:
     resolution: {integrity: sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==}
 
-  fauxqs@2.14.0:
-    resolution: {integrity: sha512-MFzkp6OhklIJd2Mom1jN6fXz8wjcR2V0BWgQizw3R+covoVh/bujf3VqctTQfsWO6wbbAuDH5RzM/61E2RADOg==}
+  fauxqs@2.15.0:
+    resolution: {integrity: sha512-1xD1vrU8VIdCCb5cYP5+wLx4QOO8foTW7DsNp4tDhEzRRON3xDRDwIVfRqNoBcqUXxH2w017fCmhhMhwlYhqSg==}
     engines: {node: '>=22.5.0', pnpm: '>=11'}
     hasBin: true
 
@@ -3677,7 +3677,7 @@ snapshots:
     dependencies:
       reusify: 1.1.0
 
-  fauxqs@2.14.0(typescript@7.0.2):
+  fauxqs@2.15.0(typescript@7.0.2):
     dependencies:
       '@aws-sdk/client-s3': 3.1166.0
       '@aws-sdk/client-sns': 3.1166.0
