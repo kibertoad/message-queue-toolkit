@@ -9,8 +9,9 @@
  * present-on-offloaded, regardless of which `messageTypeResolver` mode (or absence) is
  * configured. Otherwise large messages get silently dropped by SNS subscription filters.
  */
-import type { Either } from '@lokalise/node-core'
+
 import { type ErrorReporter, NoopLogger } from '@lokalise/observability'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import { describe, expect, it } from 'vitest'
 import type { ZodSchema } from 'zod/v4'
 import type { MessageInvalidFormatError, MessageValidationError } from '../../lib/errors/Errors.ts'

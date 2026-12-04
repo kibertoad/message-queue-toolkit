@@ -301,7 +301,7 @@ The library checks `process.env.NODE_ENV` to determine if running in production:
 - `NODE_ENV === 'production'` → Production mode (deletion requires explicit override)
 - Any other value → Development/test mode (deletion allowed)
 
-**Important:** The environment check uses a cached scope from `@lokalise/node-core`. If you change `NODE_ENV` at runtime (e.g., in tests), you must call `reloadConfig()`:
+**Important:** The environment check reads `NODE_ENV` once, when the module is loaded, and caches it. If you change `NODE_ENV` at runtime (e.g., in tests), you must call `reloadConfig()`:
 
 ```typescript
 import { reloadConfig } from '@message-queue-toolkit/core'

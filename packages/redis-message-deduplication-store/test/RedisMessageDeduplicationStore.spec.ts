@@ -14,14 +14,7 @@ describe('RedisMessageDeduplicationStore', () => {
 
   beforeAll(() => {
     redis = new Redis({
-      host: redisConfig.host,
-      db: redisConfig.db,
-      port: redisConfig.port,
-      username: redisConfig.username,
-      password: redisConfig.password,
-      connectTimeout: redisConfig.connectTimeout,
-      commandTimeout: redisConfig.commandTimeout,
-      tls: redisConfig.useTls ? {} : undefined,
+      ...redisConfig,
       maxRetriesPerRequest: null,
       lazyConnect: false,
     })

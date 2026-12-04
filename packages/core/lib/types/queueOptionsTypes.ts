@@ -1,4 +1,4 @@
-import type { InternalError } from '@lokalise/node-core'
+import type { ErrorDetails, InternalError } from '@lokalise/errors'
 import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import type { ZodSchema } from 'zod/v4'
 import type { MessageCodecRegistration } from '../codec/messageCodec.ts'
@@ -83,7 +83,7 @@ export interface MessageMetricsManager<MessagePayloadSchemas extends object = ob
  * Generic interface for resolving specific kind of errors based on something that was thrown during execution
  */
 export type ErrorResolver = {
-  processError: (thrownError: unknown) => InternalError
+  processError: (thrownError: unknown) => InternalError<ErrorDetails | undefined>
 }
 
 export type QueueConsumerDependencies = {

@@ -185,14 +185,7 @@ export async function registerDependencies(
         const redisConfig = TEST_REDIS_CONFIG
 
         return new Redis({
-          host: redisConfig.host,
-          db: redisConfig.db,
-          port: redisConfig.port,
-          username: redisConfig.username,
-          password: redisConfig.password,
-          connectTimeout: redisConfig.connectTimeout,
-          commandTimeout: redisConfig.commandTimeout,
-          tls: redisConfig.useTls ? {} : undefined,
+          ...redisConfig,
           maxRetriesPerRequest: null,
           lazyConnect: true, // connect handled by asyncInit
         })

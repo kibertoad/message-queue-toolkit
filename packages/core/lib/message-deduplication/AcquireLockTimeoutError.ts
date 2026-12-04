@@ -1,5 +1,3 @@
-import { isError } from '@lokalise/node-core'
-
 const AcquireLockTimeoutErrorSymbol = Symbol.for('ACQUIRE_LOCK_TIMEOUT_ERROR')
 export class AcquireLockTimeoutError extends Error {
   constructor(message?: string) {
@@ -12,4 +10,4 @@ export class AcquireLockTimeoutError extends Error {
 
 export const isAcquireLockTimeoutError = (error: unknown): error is AcquireLockTimeoutError =>
   // biome-ignore lint/suspicious/noExplicitAny: Expected
-  isError(error) && (error as any)[AcquireLockTimeoutErrorSymbol] === true
+  Error.isError(error) && (error as any)[AcquireLockTimeoutErrorSymbol] === true

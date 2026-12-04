@@ -1,11 +1,12 @@
 import { types } from 'node:util'
-import { InternalError, isStandardizedError } from '@lokalise/node-core'
+import { type ErrorDetails, InternalError } from '@lokalise/errors'
+import { isStandardizedError } from '@lokalise/universal-ts-utils/type/isStandardizedError'
 import type { ErrorResolver } from '@message-queue-toolkit/core'
 import { MessageInvalidFormatError, MessageValidationError } from '@message-queue-toolkit/core'
 import { ZodError } from 'zod/v4'
 
 export class AmqpConsumerErrorResolver implements ErrorResolver {
-  public processError(error: unknown): InternalError {
+  public processError(error: unknown): InternalError<ErrorDetails | undefined> {
     if (types.isNativeError(error) && error?.name === 'SyntaxError') {
       return new MessageInvalidFormatError({
         message: error.message,
@@ -20,15 +21,15 @@ export class AmqpConsumerErrorResolver implements ErrorResolver {
       })
     }
     if (isStandardizedError(error)) {
-      return new InternalError({
+      return InternalError.create({
         message: error.message,
-        errorCode: error.code,
+        code: error.code,
         cause: error,
       })
     }
-    return new InternalError({
+    return InternalError.create({
       message: 'Error processing message',
-      errorCode: 'INTERNAL_ERROR',
+      code: 'INTERNAL_ERROR',
       cause: error,
     })
   }

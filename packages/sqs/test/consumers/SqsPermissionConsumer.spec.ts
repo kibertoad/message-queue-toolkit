@@ -6,7 +6,7 @@ import {
   type SendMessageCommandInput,
   type SQSClient,
 } from '@aws-sdk/client-sqs'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type { BarrierResult, ProcessedMessageMetadata } from '@message-queue-toolkit/core'
 import type { AwilixContainer } from 'awilix'
 import { asClass, asFunction, asValue } from 'awilix'

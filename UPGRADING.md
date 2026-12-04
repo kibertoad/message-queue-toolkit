@@ -1,5 +1,53 @@
 # Upgrading Guide
 
+## Upgrading </br> `core` `28.x.x` -> `29.0.0` </br> `sqs` `28.x.x` -> `29.0.0` </br> `sns` `28.x.x` -> `29.0.0` </br> `amqp` `26.x.x` -> `27.0.0` </br> `gcp-pubsub` `5.x.x` -> `6.0.0` </br> `kafka` `3.x.x` -> `4.0.0`
+
+### Description of Breaking Changes
+
+- **`@lokalise/node-core` is no longer a dependency.** Errors come from `@lokalise/errors`, and
+  `Either` and the other utilities from `@lokalise/universal-ts-utils`.
+
+- **Errors thrown or returned by the toolkit are `InternalError`s from `@lokalise/errors`.** This
+  covers `MessageValidationError`, `MessageInvalidFormatError`, `DoNotProcessMessageError`,
+  `RetryMessageLaterError`, the errors returned by the consumer error resolvers, and the errors the
+  publishers, initters and `DomainEventEmitter` throw. They are no longer node-core
+  `InternalError`s, so `instanceof InternalError` and `isInternalError()` from node-core no longer
+  match them. Use `InternalError.isInstance()` from `@lokalise/errors`.
+
+- **The error code is read from `code`.** `errorCode` remains as a deprecated getter, so it is not
+  an own property: it is missing from `JSON.stringify(error)`, from logged error objects and from
+  `toMatchObject`/`toEqual` assertions. Update log queries and tests that match on `errorCode`.
+
+- **Error `name` changed.** Errors that were plain node-core `InternalError`s are now named
+  `InternalError<CODE>`, for example `InternalError<SQS_PUBLISH_ERROR>`, instead of
+  `InternalError`.
+
+- **`ErrorResolver.processError` returns `InternalError` from `@lokalise/errors`.** A custom
+  resolver has to build its errors with `@lokalise/errors`. `sqs`, `sns`, `amqp` and `gcp-pubsub`
+  rely on this, so their `@message-queue-toolkit/core` peer range is now `>=29.0.0`.
+
+### Migration Steps
+
+```bash
+npm install @lokalise/errors @lokalise/universal-ts-utils
+```
+
+```diff
+-import { InternalError, isInternalError, type Either } from '@lokalise/node-core'
++import { InternalError } from '@lokalise/errors'
++import type { Either } from '@lokalise/universal-ts-utils/either'
+
+-if (isInternalError(error) && error.errorCode === 'SQS_PUBLISH_ERROR') {
++if (InternalError.isInstance(error) && error.code === 'SQS_PUBLISH_ERROR') {
+```
+
+A custom `ErrorResolver`:
+
+```diff
+-return new InternalError({ message: 'Error processing message', errorCode: 'INTERNAL_ERROR', cause: error })
++return InternalError.create({ message: 'Error processing message', code: 'INTERNAL_ERROR', cause: error })
+```
+
 ## Upgrading </br> `core` `27.x.x` -> `28.0.0` </br> `sqs` `27.x.x` -> `28.0.0` </br> `sns` `27.x.x` -> `28.0.0` </br> `amqp` `25.x.x` -> `26.0.0` </br> `gcp-pubsub` `4.x.x` -> `5.0.0` </br> `kafka` `2.x.x` -> `3.0.0`
 
 ### Description of Breaking Changes

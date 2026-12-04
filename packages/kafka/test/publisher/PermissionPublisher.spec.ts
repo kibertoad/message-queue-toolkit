@@ -56,7 +56,7 @@ describe('PermissionPublisher', () => {
 
       // When - Then
       await expect(publisher.init()).rejects.toThrowErrorMatchingInlineSnapshot(
-        '[InternalError: Producer init failed]',
+        `[InternalError<KAFKA_PRODUCER_INIT_ERROR>: Producer init failed]`,
       )
     })
 
@@ -90,7 +90,7 @@ describe('PermissionPublisher', () => {
       // Then
       expect(error).toBeDefined()
       expect(error).toMatchInlineSnapshot(
-        `[InternalError: Error while publishing to Kafka: Unknown topic permission-added.]`,
+        `[InternalError<KAFKA_PUBLISH_ERROR>: Error while publishing to Kafka: Unknown topic permission-added.]`,
       )
     })
 
@@ -150,7 +150,7 @@ describe('PermissionPublisher', () => {
       await expect(
         publisher.publish('permission-added', message),
       ).rejects.toThrowErrorMatchingInlineSnapshot(`
-        [InternalError: Error while publishing to Kafka: [
+        [InternalError<KAFKA_PUBLISH_ERROR>: Error while publishing to Kafka: [
           {
             "code": "invalid_value",
             "values": [
@@ -179,7 +179,7 @@ describe('PermissionPublisher', () => {
       await expect(
         publisher.publish('permission-added', message),
       ).rejects.toThrowErrorMatchingInlineSnapshot(`
-        [InternalError: Error while publishing to Kafka: [
+        [InternalError<KAFKA_PUBLISH_ERROR>: Error while publishing to Kafka: [
           {
             "expected": "string",
             "code": "invalid_type",
@@ -272,7 +272,7 @@ describe('PermissionPublisher', () => {
       await expect(
         publisher.publish(PERMISSION_ADDED_TOPIC, messageInvalid),
       ).rejects.toThrowErrorMatchingInlineSnapshot(`
-        [InternalError: Error while publishing to Kafka: [
+        [InternalError<KAFKA_PUBLISH_ERROR>: Error while publishing to Kafka: [
           {
             "expected": "string",
             "code": "invalid_type",

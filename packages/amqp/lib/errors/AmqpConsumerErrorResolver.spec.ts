@@ -1,4 +1,4 @@
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { MessageInvalidFormatError, MessageValidationError } from '@message-queue-toolkit/core'
 import { describe, expect, it } from 'vitest'
 import { ZodError } from 'zod/v4'
@@ -45,9 +45,9 @@ describe('AmqpConsumerErrorResolver', () => {
 
     const result = resolver.processError(standardizedError)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Custom error message')
-    expect(result.errorCode).toBe('CUSTOM_ERROR')
+    expect(result.code).toBe('CUSTOM_ERROR')
   })
 
   it('returns InternalError with default message for unknown error types', () => {
@@ -55,32 +55,32 @@ describe('AmqpConsumerErrorResolver', () => {
 
     const result = resolver.processError(unknownError)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 
   it('returns InternalError with default message for null error', () => {
     const result = resolver.processError(null)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 
   it('returns InternalError with default message for undefined error', () => {
     const result = resolver.processError(undefined)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 
   it('returns InternalError with default message for string error', () => {
     const result = resolver.processError('some string error')
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 })

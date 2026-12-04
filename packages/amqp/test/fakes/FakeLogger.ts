@@ -1,5 +1,5 @@
-import { deepClone } from '@lokalise/node-core'
 import type { CommonLogger } from '@lokalise/observability'
+import { deepClone } from '@lokalise/universal-ts-utils/object/deepClone'
 import type pino from 'pino'
 import type { Bindings, ChildLoggerOptions } from 'pino'
 

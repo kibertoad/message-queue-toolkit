@@ -1,11 +1,9 @@
-import { ConfigScope } from '@lokalise/node-core'
-
-const configScope = new ConfigScope()
+let env: NodeJS.ProcessEnv = { ...process.env }
 
 export function reloadConfig() {
-  configScope.updateEnv()
+  env = { ...process.env }
 }
 
 export function isProduction(): boolean {
-  return configScope.isProduction()
+  return env.NODE_ENV === 'production'
 }

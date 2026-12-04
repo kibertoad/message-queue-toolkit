@@ -1,4 +1,4 @@
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import { MessageHandlerConfigBuilder } from '@message-queue-toolkit/core'
 import { z } from 'zod/v4'
 import {

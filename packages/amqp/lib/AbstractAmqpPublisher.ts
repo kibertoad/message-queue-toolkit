@@ -1,5 +1,6 @@
-import type { Either } from '@lokalise/node-core'
-import { copyWithoutUndefined, InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
+import { copyWithoutUndefined } from '@lokalise/universal-ts-utils/object/copyWithoutUndefined'
 import type {
   BarrierResult,
   CommonCreationConfigType,
@@ -124,9 +125,9 @@ export abstract class AbstractAmqpPublisher<
         this.logger.error('AMQP channel closed')
         void this.reconnect()
       } else {
-        throw new InternalError({
+        throw InternalError.create({
           message: `Error while publishing to AMQP ${(err as Error).message}`,
-          errorCode: 'AMQP_PUBLISH_ERROR',
+          code: 'AMQP_PUBLISH_ERROR',
           details: copyWithoutUndefined({
             publisher: this.constructor.name,
             // @ts-expect-error

@@ -1,4 +1,4 @@
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { MessageDeduplicationOptions } from '@message-queue-toolkit/schemas'
 import type { AcquireLockTimeoutError } from './AcquireLockTimeoutError.ts'
 
