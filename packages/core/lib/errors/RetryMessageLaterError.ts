@@ -1,11 +1,15 @@
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 
-export class RetryMessageLaterError extends InternalError {
+export class RetryMessageLaterError extends InternalError.from<string>('RETRY_MESSAGE_LATER')<
+  Record<string, unknown> | undefined
+> {
+  override readonly code: string
+
   constructor(message: string, errorCode: string, details?: Record<string, unknown>) {
     super({
       message,
-      errorCode,
       details,
     })
+    this.code = errorCode
   }
 }

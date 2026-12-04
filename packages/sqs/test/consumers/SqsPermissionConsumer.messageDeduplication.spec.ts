@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
 import { ReceiveMessageCommand, type SQSClient } from '@aws-sdk/client-sqs'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type { MessageDeduplicationConfig } from '@message-queue-toolkit/core'
 import { RedisMessageDeduplicationStore } from '@message-queue-toolkit/redis-message-deduplication-store'
 import type { AwilixContainer } from 'awilix'

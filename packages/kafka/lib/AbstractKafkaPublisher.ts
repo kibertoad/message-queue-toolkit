@@ -1,5 +1,6 @@
-import { copyWithoutUndefined, InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { stringifyForLog } from '@lokalise/observability'
+import { copyWithoutUndefined } from '@lokalise/universal-ts-utils/object/copyWithoutUndefined'
 import { MessageSchemaContainer } from '@message-queue-toolkit/core'
 import {
   jsonSerializer,
@@ -72,9 +73,9 @@ export abstract class AbstractKafkaPublisher<
       await this.producer.listApis()
       this.isInitiated = true
     } catch (e) {
-      throw new InternalError({
+      throw InternalError.create({
         message: 'Producer init failed',
-        errorCode: 'KAFKA_PRODUCER_INIT_ERROR',
+        code: 'KAFKA_PRODUCER_INIT_ERROR',
         cause: e,
       })
     }
@@ -128,9 +129,9 @@ export abstract class AbstractKafkaPublisher<
         message: stringifyForLog(message),
       }
       this.handleError(error, errorDetails)
-      throw new InternalError({
+      throw InternalError.create({
         message: `Error while publishing to Kafka: ${(error as Error).message}`,
-        errorCode: 'KAFKA_PUBLISH_ERROR',
+        code: 'KAFKA_PUBLISH_ERROR',
         cause: error,
         details: errorDetails,
       })

@@ -1,4 +1,4 @@
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 
 // biome-ignore lint/suspicious/noExplicitAny: This is expected
 export type FreeformRecord = Record<string, any>
@@ -8,22 +8,24 @@ export type CommonErrorParams = {
   details?: FreeformRecord
 }
 
-export class MessageInvalidFormatError extends InternalError {
+export class MessageInvalidFormatError extends InternalError.from<string>('MESSAGE_INVALID_FORMAT')<
+  FreeformRecord | undefined
+> {
   constructor(params: CommonErrorParams) {
     super({
       message: params.message,
-      errorCode: 'MESSAGE_INVALID_FORMAT',
       details: params.details,
     })
     this.name = 'MessageInvalidFormat'
   }
 }
 
-export class MessageValidationError extends InternalError {
+export class MessageValidationError extends InternalError.from<string>('MESSAGE_VALIDATION_ERROR')<
+  FreeformRecord | undefined
+> {
   constructor(params: CommonErrorParams) {
     super({
       message: params.message,
-      errorCode: 'MESSAGE_VALIDATION_ERROR',
       details: params.details,
     })
     this.name = 'MessageValidationError'

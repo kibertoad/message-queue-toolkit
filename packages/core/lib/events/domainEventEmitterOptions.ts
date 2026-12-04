@@ -1,5 +1,7 @@
-import { copyWithoutUndefined, InternalError, isObject } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { stringifyForLog } from '@lokalise/observability'
+import { copyWithoutUndefined } from '@lokalise/universal-ts-utils/object/copyWithoutUndefined'
+import { isObject } from '@lokalise/universal-ts-utils/type/isObject'
 
 /**
  * Upper bound for `maxRetries`. Retries are awaited by `dispose()`, so an unbounded budget would
@@ -69,8 +71,8 @@ export const resolveRegistrationOptions = (
     return { isBackgroundHandler: options }
   }
 
-  throw new InternalError({
-    errorCode: 'INVALID_REGISTRATION_OPTIONS',
+  throw InternalError.create({
+    code: 'INVALID_REGISTRATION_OPTIONS',
     message: `registration options must be an object or a boolean, received ${stringifyForLog(options)}`,
   })
 }
@@ -91,8 +93,8 @@ export const resolveRetryOptions = (retry?: EventHandlerRetryOptions): ResolvedR
     resolved.maxRetries < 0 ||
     resolved.maxRetries > MAX_ALLOWED_RETRIES
   ) {
-    throw new InternalError({
-      errorCode: 'INVALID_RETRY_OPTIONS',
+    throw InternalError.create({
+      code: 'INVALID_RETRY_OPTIONS',
       message: `maxRetries must be an integer between 0 and ${MAX_ALLOWED_RETRIES}, received ${resolved.maxRetries}`,
     })
   }
@@ -102,24 +104,24 @@ export const resolveRetryOptions = (retry?: EventHandlerRetryOptions): ResolvedR
       resolved[field] < 0 ||
       resolved[field] > MAX_ALLOWED_RETRY_DELAY_MS
     ) {
-      throw new InternalError({
-        errorCode: 'INVALID_RETRY_OPTIONS',
+      throw InternalError.create({
+        code: 'INVALID_RETRY_OPTIONS',
         message: `${field} must be between 0 and ${MAX_ALLOWED_RETRY_DELAY_MS} ms, received ${resolved[field]}`,
       })
     }
   }
 
   if (resolved.baseRetryDelayMs > resolved.maxRetryDelayMs) {
-    throw new InternalError({
-      errorCode: 'INVALID_RETRY_OPTIONS',
+    throw InternalError.create({
+      code: 'INVALID_RETRY_OPTIONS',
       message: `baseRetryDelayMs (${resolved.baseRetryDelayMs}) must not exceed maxRetryDelayMs (${resolved.maxRetryDelayMs}), otherwise every delay collapses to maxRetryDelayMs`,
     })
   }
 
   if (resolved.isRetryable !== undefined) {
     if (typeof resolved.isRetryable !== 'function') {
-      throw new InternalError({
-        errorCode: 'INVALID_RETRY_OPTIONS',
+      throw InternalError.create({
+        code: 'INVALID_RETRY_OPTIONS',
         message: 'isRetryable must be a function',
       })
     }
@@ -128,8 +130,8 @@ export const resolveRetryOptions = (retry?: EventHandlerRetryOptions): ResolvedR
       "retry everything", the opposite of what a predicate excluding some errors is written for.
     */
     if (resolved.isRetryable.constructor.name === 'AsyncFunction') {
-      throw new InternalError({
-        errorCode: 'INVALID_RETRY_OPTIONS',
+      throw InternalError.create({
+        code: 'INVALID_RETRY_OPTIONS',
         message: 'isRetryable must be synchronous',
       })
     }

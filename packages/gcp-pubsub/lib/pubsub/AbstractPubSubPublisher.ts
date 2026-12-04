@@ -1,5 +1,5 @@
-import type { Either } from '@lokalise/node-core'
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import {
   type AsyncPublisher,
   type BarrierResult,
@@ -115,9 +115,9 @@ export abstract class AbstractPubSubPublisher<MessagePayloadType extends object>
     } catch (error) {
       const err = error as Error
       this.handleError(err)
-      throw new InternalError({
+      throw InternalError.create({
         message: `Error while publishing to PubSub: ${err.message}`,
-        errorCode: 'PUBSUB_PUBLISH_ERROR',
+        code: 'PUBSUB_PUBLISH_ERROR',
         details: {
           publisher: this.constructor.name,
           topicName: this.topicName,

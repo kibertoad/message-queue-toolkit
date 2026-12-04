@@ -5,7 +5,7 @@
  * Run with: npx tsc --noEmit to check types
  */
 
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import { describe, expectTypeOf, it } from 'vitest'
 import z from 'zod/v4'
 

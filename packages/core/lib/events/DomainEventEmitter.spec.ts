@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { stringifyForLog } from '@lokalise/observability'
 import type { CommonEventDefinitionPublisherSchemaType } from '@message-queue-toolkit/schemas'
 import type { AwilixContainer } from 'awilix'
@@ -545,7 +545,7 @@ describe('DomainEventEmitter', () => {
       const fakeListener = new FakeListener()
 
       expect(() => eventEmitter.onAny(fakeListener, { retry: { maxRetries: 6 } })).toThrowError(
-        expect.objectContaining({ errorCode: 'INVALID_RETRY_OPTIONS' }),
+        expect.objectContaining({ code: 'INVALID_RETRY_OPTIONS' }),
       )
     })
 
@@ -608,8 +608,8 @@ describe('DomainEventEmitter', () => {
           eventHandlerId: 'DisposedEmitterListener',
           handleEvent: () => {
             attempts++
-            throw new InternalError({
-              errorCode: 'EVENT_EMITTER_DISPOSED',
+            throw InternalError.create({
+              code: 'EVENT_EMITTER_DISPOSED',
               message: 'Cannot emit event, emitter is already disposed',
             })
           },
@@ -700,7 +700,7 @@ describe('DomainEventEmitter', () => {
 
       await expect(
         eventEmitter.emit(TestEvents.created, createdEventPayload),
-      ).rejects.toMatchObject({ errorCode: 'EVENT_EMITTER_DISPOSED' })
+      ).rejects.toMatchObject({ code: 'EVENT_EMITTER_DISPOSED' })
       expect(fakeListener.receivedEvents).toHaveLength(0)
     })
 

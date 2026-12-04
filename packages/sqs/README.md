@@ -171,7 +171,7 @@ await publisher.close()
 ```typescript
 import { AbstractSqsConsumer } from '@message-queue-toolkit/sqs'
 import { MessageHandlerConfigBuilder } from '@message-queue-toolkit/core'
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 
 type ExecutionContext = {
   userService: UserService

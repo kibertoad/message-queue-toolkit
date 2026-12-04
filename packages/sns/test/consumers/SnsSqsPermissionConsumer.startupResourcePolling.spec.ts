@@ -1,6 +1,6 @@
 import { setTimeout } from 'node:timers/promises'
 import type { SNSClient } from '@aws-sdk/client-sns'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import {
   MessageHandlerConfigBuilder,
   NO_TIMEOUT,

@@ -1,5 +1,5 @@
-import type { InternalError } from '@lokalise/node-core'
-import { waitAndRetry } from '@lokalise/node-core'
+import type { InternalError } from '@lokalise/errors'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type { Channel } from 'amqplib'
 import type { AwilixContainer } from 'awilix'
 import { asClass, asFunction, Lifetime } from 'awilix'

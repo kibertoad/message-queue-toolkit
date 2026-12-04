@@ -11,7 +11,7 @@ describe('SqsConsumerErrorResolver', () => {
 
     expect(error).toMatchObject({
       message: 'someError',
-      errorCode: 'ERROR_CODE',
+      code: 'ERROR_CODE',
     })
   })
 })

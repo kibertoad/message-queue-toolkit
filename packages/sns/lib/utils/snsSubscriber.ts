@@ -3,7 +3,7 @@ import type { SNSClient, SubscribeCommandInput } from '@aws-sdk/client-sns'
 import { SetSubscriptionAttributesCommand, SubscribeCommand } from '@aws-sdk/client-sns'
 import type { CreateQueueCommandInput, SQSClient } from '@aws-sdk/client-sqs'
 import type { STSClient } from '@aws-sdk/client-sts'
-import { InternalError, isError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { type CommonLogger, stringifyForLog } from '@lokalise/observability'
 import type { ExtraParams } from '@message-queue-toolkit/core'
 import type { ExtraSQSCreationParams } from '@message-queue-toolkit/sqs'
@@ -86,8 +86,8 @@ async function resolveTopicArnToSubscribeTo(
     })
   }
 
-  throw new InternalError({
-    errorCode: 'invalid_topic_configuration',
+  throw InternalError.create({
+    code: 'invalid_topic_configuration',
     message: 'Invalid topic configuration provided, cannot resolve topic ARN',
     details: { topicConfiguration: stringifyForLog(topicConfiguration) },
   })
@@ -171,8 +171,8 @@ export async function assertSubscription(
     const errMessage = `${errMessagePrefix}: Subscription already exists with different attributes: ${Object.keys(changedAttributes).join(', ')}`
     if (!updateAttributesIfExists) {
       resolvedLogger.error(errMessage)
-      throw new InternalError({
-        errorCode: 'sns_subscription_creation_failed',
+      throw InternalError.create({
+        code: 'sns_subscription_creation_failed',
         message: errMessage,
         details: { queueName: errorContext.queueName, topicArn },
       })
@@ -198,7 +198,7 @@ export async function assertSubscription(
     )
     return subscriptionResult.SubscriptionArn
   } catch (err) {
-    if (!isError(err)) throw err
+    if (!Error.isError(err)) throw err
 
     // Another instance may have created the subscription after the lookup above
     if (err.message.includes('Subscription already exists with different attributes')) {
@@ -212,8 +212,8 @@ export async function assertSubscription(
 
     const errMessage = `${errMessagePrefix}: ${err.message}`
     resolvedLogger.error(errMessage)
-    throw new InternalError({
-      errorCode: 'sns_subscription_creation_failed',
+    throw InternalError.create({
+      code: 'sns_subscription_creation_failed',
       message: errMessage,
       details: { queueName: errorContext.queueName, topicArn, originalError: err.message },
       cause: err,
@@ -279,8 +279,8 @@ function resolveManagedAttributes(
     (name) => isManagedAttributeName(name) && !resolvedManagedAttributes.includes(name),
   )
   if (unmanagedAttributes.length > 0) {
-    throw new InternalError({
-      errorCode: 'invalid_subscription_configuration',
+    throw InternalError.create({
+      code: 'invalid_subscription_configuration',
       message: `Subscription attributes ${unmanagedAttributes.join(', ')} are set, but not listed in managedAttributes`,
     })
   }

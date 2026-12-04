@@ -1,4 +1,4 @@
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { MessageInvalidFormatError, MessageValidationError } from '@message-queue-toolkit/core'
 import { describe, expect, it } from 'vitest'
 import { ZodError } from 'zod/v4'
@@ -42,9 +42,9 @@ describe('PubSubConsumerErrorResolver', () => {
 
     const result = errorResolver.processError(standardizedError)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Standardized error')
-    expect(result.errorCode).toBe('CUSTOM_CODE')
+    expect(result.code).toBe('CUSTOM_CODE')
   })
 
   it('returns InternalError for unknown errors', () => {
@@ -52,9 +52,9 @@ describe('PubSubConsumerErrorResolver', () => {
 
     const result = errorResolver.processError(unknownError)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 
   it('returns InternalError for regular Error', () => {
@@ -62,8 +62,8 @@ describe('PubSubConsumerErrorResolver', () => {
 
     const result = errorResolver.processError(regularError)
 
-    expect(result).toBeInstanceOf(InternalError)
+    expect(InternalError.isInstance(result)).toBe(true)
     expect(result.message).toBe('Error processing message')
-    expect(result.errorCode).toBe('INTERNAL_ERROR')
+    expect(result.code).toBe('INTERNAL_ERROR')
   })
 })

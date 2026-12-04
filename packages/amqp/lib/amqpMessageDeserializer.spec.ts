@@ -56,7 +56,7 @@ describe('messageDeserializer', () => {
     )
 
     expect(deserializedPayload.error).toMatchObject({
-      errorCode: 'MESSAGE_VALIDATION_ERROR',
+      code: 'MESSAGE_VALIDATION_ERROR',
     })
   })
 
@@ -74,7 +74,7 @@ describe('messageDeserializer', () => {
     )
 
     expect(deserializedPayload.error).toMatchObject({
-      errorCode: 'MESSAGE_INVALID_FORMAT',
+      code: 'MESSAGE_INVALID_FORMAT',
     })
   })
 })

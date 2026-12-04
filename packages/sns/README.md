@@ -187,7 +187,7 @@ Consumers subscribe to SNS topics via SQS queues:
 ```typescript
 import { AbstractSnsSqsConsumer } from '@message-queue-toolkit/sns'
 import { MessageHandlerConfigBuilder } from '@message-queue-toolkit/core'
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 
 type ExecutionContext = {
   userService: UserService

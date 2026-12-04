@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
-import { InternalError, isError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import {
   type CommonLogger,
   type ErrorReporter,
@@ -160,8 +160,8 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
   ): Promise<Omit<CommonEventDefinitionConsumerSchemaType<SupportedEvent>, 'type'>> {
     const eventTypeName = supportedEvent.publisherSchema.shape.type.value
     if (!this.eventRegistry.isSupportedEvent(eventTypeName)) {
-      throw new InternalError({
-        errorCode: 'UNKNOWN_EVENT',
+      throw InternalError.create({
+        code: 'UNKNOWN_EVENT',
         message: `Unknown event ${eventTypeName}`,
       })
     }
@@ -172,8 +172,8 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
 			caller fail and be retried, instead of completing successfully while its event silently went nowhere.
 		*/
     if (this.isDisposed) {
-      throw new InternalError({
-        errorCode: 'EVENT_EMITTER_DISPOSED',
+      throw InternalError.create({
+        code: 'EVENT_EMITTER_DISPOSED',
         message: `Cannot emit event ${eventTypeName}, emitter is already disposed`,
         details: { eventTypeName },
       })
@@ -368,7 +368,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
     error: unknown,
   ): boolean {
     if (error instanceof ZodError) return false
-    if (error instanceof InternalError && NON_RETRYABLE_ERROR_CODES.has(error.errorCode)) {
+    if (InternalError.isInstance(error) && NON_RETRYABLE_ERROR_CODES.has(error.code)) {
       return false
     }
     if (!retry.isRetryable) return true
@@ -434,7 +434,7 @@ export class DomainEventEmitter<SupportedEvents extends CommonEventDefinition[]>
       ...context,
     })
     this.errorReporter?.report({
-      error: isError(error)
+      error: Error.isError(error)
         ? error
         : new Error(
             `Event handler ${handler.eventHandlerId} threw a non-error value: ${stringifyForLog(error)}`,

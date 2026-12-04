@@ -1,4 +1,4 @@
-import { type Either, isError } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type {
   ErrorResolver,
   MessageInvalidFormatError,
@@ -382,7 +382,7 @@ export abstract class AbstractPubSubConsumer<
       // Trigger reinitialization with retry
       this.reinitializeWithRetry(1).catch((reinitError) => {
         // Mark consumer as failed - this will be visible via fatalError getter for health checks
-        this._fatalError = isError(reinitError) ? reinitError : new Error(String(reinitError))
+        this._fatalError = Error.isError(reinitError) ? reinitError : new Error(String(reinitError))
         this.isConsuming = false
         this.handleError(reinitError)
       })
@@ -419,7 +419,7 @@ export abstract class AbstractPubSubConsumer<
 
       this.reinitializeWithRetry(1).catch((reinitError) => {
         // Mark consumer as failed - this will be visible via fatalError getter for health checks
-        this._fatalError = isError(reinitError) ? reinitError : new Error(String(reinitError))
+        this._fatalError = Error.isError(reinitError) ? reinitError : new Error(String(reinitError))
         this.isConsuming = false
         this.handleError(reinitError)
       })
