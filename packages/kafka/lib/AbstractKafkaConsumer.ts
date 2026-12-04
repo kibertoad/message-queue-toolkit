@@ -3,7 +3,6 @@ import { pipeline } from 'node:stream/promises'
 import { setTimeout } from 'node:timers/promises'
 import { InternalError } from '@lokalise/errors'
 import { stringifyForLog, type TransactionObservabilityManager } from '@lokalise/observability'
-import { copyWithoutUndefined } from '@lokalise/universal-ts-utils/object/copyWithoutUndefined'
 import type {
   MessageProcessingResult,
   QueueConsumerDependencies,
@@ -57,6 +56,16 @@ export type KafkaBatchProcessingOptions<BatchProcessingEnabled> =
 type MessageOrBatch<MessageValue extends object> =
   | DeserializedMessage<MessageValue>
   | DeserializedMessage<MessageValue>[]
+
+const copyWithoutUndefined = (
+  options: ConsumerOptions<string, object, string, string>,
+): ConsumerOptions<string, object, string, string> => {
+  const result = { ...options }
+  for (const key of Object.keys(result)) {
+    if (Reflect.get(result, key) === undefined) Reflect.deleteProperty(result, key)
+  }
+  return result
+}
 
 export type KafkaConsumerOptions<
   TopicsConfig extends TopicConfig[],
@@ -184,11 +193,9 @@ export abstract class AbstractKafkaConsumer<
     // Undefined values must be stripped: as of @platformatic/kafka 2.1.0 they no longer override library defaults
     // (see https://github.com/platformatic/kafka/issues/288), so leaving them in would silently re-apply defaults
     // for connection-level options (e.g. requestTimeout) that callers expected to be controlled by `this.options.kafka`.
-    this.consumer = new Consumer({
-      ...(copyWithoutUndefined({
-        ...this.options.kafka,
-        ...this.options,
-      }) as unknown as ConsumerOptions<string, object, string, string>),
+    const consumerOptions: ConsumerOptions<string, object, string, string> = {
+      ...this.options.kafka,
+      ...this.options,
       autocommit: false, // Handling commits manually
       deserializers: {
         key: stringDeserializer,
@@ -196,7 +203,8 @@ export abstract class AbstractKafkaConsumer<
         headerKey: stringDeserializer,
         headerValue: stringDeserializer,
       },
-    })
+    }
+    this.consumer = new Consumer(copyWithoutUndefined(consumerOptions))
 
     try {
       // `kafka` is excluded so that connection-level options (including function-valued ones such
