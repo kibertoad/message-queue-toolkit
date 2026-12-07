@@ -1,4 +1,4 @@
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { ZodSchema } from 'zod/v4'
 
 import type { MessageInvalidFormatError, MessageValidationError } from '../errors/Errors.ts'

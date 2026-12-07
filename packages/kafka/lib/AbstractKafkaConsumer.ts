@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
 import { setTimeout } from 'node:timers/promises'
-import { copyWithoutUndefined, InternalError, isError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import { stringifyForLog, type TransactionObservabilityManager } from '@lokalise/observability'
+import { copyWithoutUndefined } from '@lokalise/universal-ts-utils/object/copyWithoutUndefined'
 import type {
   MessageProcessingResult,
   QueueConsumerDependencies,
@@ -184,7 +185,10 @@ export abstract class AbstractKafkaConsumer<
     // (see https://github.com/platformatic/kafka/issues/288), so leaving them in would silently re-apply defaults
     // for connection-level options (e.g. requestTimeout) that callers expected to be controlled by `this.options.kafka`.
     this.consumer = new Consumer({
-      ...copyWithoutUndefined({ ...this.options.kafka, ...this.options }),
+      ...(copyWithoutUndefined({
+        ...this.options.kafka,
+        ...this.options,
+      }) as unknown as ConsumerOptions<string, object, string, string>),
       autocommit: false, // Handling commits manually
       deserializers: {
         key: stringDeserializer,
@@ -250,9 +254,9 @@ export abstract class AbstractKafkaConsumer<
         }
       })()
 
-      throw new InternalError({
+      throw InternalError.create({
         message: 'Consumer init failed',
-        errorCode: 'KAFKA_CONSUMER_INIT_ERROR',
+        code: 'KAFKA_CONSUMER_INIT_ERROR',
         cause: error,
       })
     }
@@ -317,7 +321,7 @@ export abstract class AbstractKafkaConsumer<
         // Reporting error but not throwing further
         this.logger.warn({ err }, 'Error while closing Kafka consumer')
         this.errorReporter.report(
-          isError(err)
+          Error.isError(err)
             ? { error: err }
             : { error: new Error('Unknown error while closing Kafka consumer'), context: { err } },
         )

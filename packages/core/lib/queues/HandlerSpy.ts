@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { isObject } from '@lokalise/node-core'
+import { isObject } from '@lokalise/universal-ts-utils/type/isObject'
 import { Fifo } from 'toad-cache'
 
 import type {

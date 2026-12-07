@@ -12,7 +12,8 @@ import {
   UnsubscribeCommand,
 } from '@aws-sdk/client-sns'
 import type { STSClient } from '@aws-sdk/client-sts'
-import { type Either, InternalError, isError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import { calculateOutgoingMessageSize as sqsCalculateOutgoingMessageSize } from '@message-queue-toolkit/sqs'
 import type { ExtraSNSCreationParams } from '../sns/AbstractSnsService.ts'
 import { generateTopicSubscriptionPolicy } from './snsAttributeUtils.ts'
@@ -89,14 +90,14 @@ export async function assertTopic(
     if (!response.TopicArn) throw new Error('No topic arn in response')
     topicArn = response.TopicArn
   } catch (error) {
-    if (!isError(error)) throw error
+    if (!Error.isError(error)) throw error
     // To build ARN we need topic name and error should be "topic already exist with different tags"
     if (!topicOptions.Name || !isTopicAlreadyExistWithDifferentTagsError(error)) {
-      throw new InternalError({
+      throw InternalError.create({
         message: `${topicOptions.Name} - ${error.message}`,
         cause: error,
         details: { topicName: topicOptions.Name },
-        errorCode: 'SNS_CREATE_TOPIC_COMMAND_UNEXPECTED_ERROR',
+        code: 'SNS_CREATE_TOPIC_COMMAND_UNEXPECTED_ERROR',
       })
     }
 
@@ -105,14 +106,14 @@ export async function assertTopic(
       const currentTags = await snsClient.send(
         new ListTagsForResourceCommand({ ResourceArn: topicArn }),
       )
-      throw new InternalError({
+      throw InternalError.create({
         message: `${topicOptions.Name} - ${error.message}`,
         details: {
           topicName: topicOptions.Name,
           currentTags: JSON.stringify(currentTags),
           newTags: JSON.stringify(topicOptions.Tags),
         },
-        errorCode: 'SNS_TOPIC_ALREADY_EXISTS_WITH_DIFFERENT_TAGS',
+        code: 'SNS_TOPIC_ALREADY_EXISTS_WITH_DIFFERENT_TAGS',
         cause: error,
       })
     }
@@ -242,7 +243,7 @@ export function validateFifoTopicName(topicName: string, isFifoTopic: boolean): 
 
 const isTopicAlreadyExistWithDifferentTagsError = (error: unknown) =>
   !!error &&
-  isError(error) &&
+  Error.isError(error) &&
   'Error' in error &&
   !!error.Error &&
   typeof error.Error === 'object' &&

@@ -1,7 +1,7 @@
 import type { MessageAttributeValue } from '@aws-sdk/client-sqs'
 import { SendMessageCommand } from '@aws-sdk/client-sqs'
-import type { Either } from '@lokalise/node-core'
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import {
   type AsyncPublisher,
   type BarrierResult,
@@ -176,9 +176,9 @@ export abstract class AbstractSqsPublisher<MessagePayloadType extends object>
     } catch (error) {
       const err = error as Error
       this.handleError(err)
-      throw new InternalError({
+      throw InternalError.create({
         message: `Error while publishing to SQS: ${err.message}`,
-        errorCode: 'SQS_PUBLISH_ERROR',
+        code: 'SQS_PUBLISH_ERROR',
         details: {
           publisher: this.constructor.name,
           queueArn: this.queue.arn,
@@ -276,10 +276,10 @@ export abstract class AbstractSqsPublisher<MessagePayloadType extends object>
 
     // Validate that MessageGroupId is present for FIFO queues
     if (!resolvedOptions.MessageGroupId) {
-      throw new InternalError({
+      throw InternalError.create({
         message:
           'MessageGroupId is required for FIFO queues. Provide it in publish options, configure messageGroupIdField, or set defaultMessageGroupId.',
-        errorCode: 'FIFO_MESSAGE_GROUP_ID_REQUIRED',
+        code: 'FIFO_MESSAGE_GROUP_ID_REQUIRED',
         details: {
           queueName: this.queue.name,
           queueUrl: this.queue.url,

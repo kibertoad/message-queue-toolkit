@@ -1,5 +1,4 @@
 import { setTimeout } from 'node:timers/promises'
-import { isError } from '@lokalise/node-core'
 import type { CommonLogger, ErrorReporter } from '@lokalise/observability'
 import { NO_TIMEOUT, type StartupResourcePollingConfig } from '../types/queueOptionsTypes.ts'
 
@@ -325,7 +324,7 @@ export async function waitForResource<T>(
           onResourceAvailable?.(result)
         })
         .catch((err) => {
-          const error = isError(err) ? err : new Error(String(err))
+          const error = Error.isError(err) ? err : new Error(String(err))
           logger?.error({
             message: `Background polling for resource "${resourceName}" failed`,
             resourceName,

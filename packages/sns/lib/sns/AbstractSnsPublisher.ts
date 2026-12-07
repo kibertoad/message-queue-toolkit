@@ -1,7 +1,7 @@
 import type { MessageAttributeValue } from '@aws-sdk/client-sns'
 import { PublishCommand } from '@aws-sdk/client-sns'
-import type { Either } from '@lokalise/node-core'
-import { InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import {
   type AsyncPublisher,
   type BarrierResult,
@@ -185,9 +185,9 @@ export abstract class AbstractSnsPublisher<MessagePayloadType extends object>
     } catch (error) {
       const err = error as Error
       this.handleError(err)
-      throw new InternalError({
+      throw InternalError.create({
         message: `Error while publishing to SNS: ${err.message}`,
-        errorCode: 'SNS_PUBLISH_ERROR',
+        code: 'SNS_PUBLISH_ERROR',
         details: {
           publisher: this.constructor.name,
           topic: this.topic.arn,
@@ -288,10 +288,10 @@ export abstract class AbstractSnsPublisher<MessagePayloadType extends object>
 
     // Validate MessageGroupId is present for FIFO topics
     if (!resolvedOptions.MessageGroupId) {
-      throw new InternalError({
+      throw InternalError.create({
         message:
           'MessageGroupId is required for FIFO topics. Provide it in publish options, configure messageGroupIdField, or set defaultMessageGroupId.',
-        errorCode: 'FIFO_MESSAGE_GROUP_ID_REQUIRED',
+        code: 'FIFO_MESSAGE_GROUP_ID_REQUIRED',
         details: {
           topicArn: this.topic.arn,
         },

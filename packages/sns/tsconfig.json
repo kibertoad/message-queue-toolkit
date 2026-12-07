@@ -2,6 +2,7 @@
     "extends": "@lokalise/tsconfig/tsc",
     "include": ["lib/**/*", "test/**/*", "vitest.config.ts"],
     "compilerOptions": {
+        "lib": ["ES2023", "ESNext.Error"],
         "types": ["node", "vitest/globals"]
     }
 }

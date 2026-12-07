@@ -5,13 +5,13 @@ import * as path from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
 import { types } from 'node:util'
-import type { Either } from '@lokalise/node-core'
 import {
   type CommonLogger,
   type ErrorReporter,
   isLevelEnabled,
   stringifyForLog,
 } from '@lokalise/observability'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type { MakeRequired } from '@lokalise/universal-ts-utils/node'
 import {
   MESSAGE_DEDUPLICATION_OPTIONS_SCHEMA,

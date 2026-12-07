@@ -14,12 +14,15 @@ importers:
 
   packages/amqp:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+      '@lokalise/universal-ts-utils':
+        specifier: ^4.12.0
+        version: 4.12.0
       '@message-queue-toolkit/schemas':
         specifier: '>=7.0.0'
         version: 7.2.0(zod@4.6.7)
@@ -69,9 +72,9 @@ importers:
 
   packages/core:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -139,12 +142,15 @@ importers:
       '@grpc/grpc-js':
         specifier: ^1.14.7
         version: 1.14.7
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+      '@lokalise/universal-ts-utils':
+        specifier: ^4.12.0
+        version: 4.12.0
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5.15
@@ -236,9 +242,9 @@ importers:
 
   packages/kafka:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -291,9 +297,6 @@ importers:
 
   packages/metrics:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -374,9 +377,9 @@ importers:
 
   packages/redis-message-deduplication-store:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/universal-ts-utils':
+        specifier: ^4.12.0
+        version: 4.12.0
       ioredis:
         specifier: ^5.3.2
         version: 5.11.1(supports-color@7.2.0)
@@ -480,12 +483,15 @@ importers:
 
   packages/sns:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+      '@lokalise/universal-ts-utils':
+        specifier: ^4.12.0
+        version: 4.12.0
       '@message-queue-toolkit/schemas':
         specifier: '>=7.0.0'
         version: 7.2.0(zod@4.6.7)
@@ -559,12 +565,15 @@ importers:
 
   packages/sqs:
     dependencies:
-      '@lokalise/node-core':
-        specifier: ^14.12.0
-        version: 14.12.0(zod@4.6.7)
+      '@lokalise/errors':
+        specifier: ^2.2.0
+        version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.0.0
         version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+      '@lokalise/universal-ts-utils':
+        specifier: ^4.12.0
+        version: 4.12.0
       sqs-consumer:
         specifier: ^15.0.5
         version: 15.0.5(@aws-sdk/client-sqs@3.1171.0)(supports-color@7.2.0)
@@ -910,6 +919,11 @@ packages:
 
   '@lokalise/biome-config@3.1.1':
     resolution: {integrity: sha512-B0VeqoX/PeVOIEgZhmnOIAFo9w8MV+MRdDue6lO7LnIjNB92vz+0onRV0v4RY2oACXoxVS3B2CfIzLbBpmbpQQ==}
+
+  '@lokalise/errors@2.2.0':
+    resolution: {integrity: sha512-ZLwLeNhKHTgFAvokE10CfxkIIK+iPmU1BBpHU2PsHjSkHGZLtnVmMxAVoinYTLC74Lctj8HsviYIHpkQfkOMXg==}
+    peerDependencies:
+      zod: ^4.0.0
 
   '@lokalise/id-utils@3.0.1':
     resolution: {integrity: sha512-XgqjroAQi1RAEi2bRvC/7Fc/jM9UpFL1i+Wi1dJLJ0RwwJU/5lNtqv6XnkcHEWIwMTwbGulqvp0yHaZ8biEsaA==}
@@ -3009,6 +3023,10 @@ snapshots:
       - supports-color
 
   '@lokalise/biome-config@3.1.1': {}
+
+  '@lokalise/errors@2.2.0(zod@4.6.7)':
+    dependencies:
+      zod: 4.6.7
 
   '@lokalise/id-utils@3.0.1':
     dependencies:

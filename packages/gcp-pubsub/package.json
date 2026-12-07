@@ -31,12 +31,13 @@
     },
     "dependencies": {
         "@grpc/grpc-js": "^1.14.7",
-        "@lokalise/node-core": "^14.12.0",
-        "@lokalise/observability": "^1.0.0"
+        "@lokalise/errors": "^2.2.0",
+        "@lokalise/observability": "^1.0.0",
+        "@lokalise/universal-ts-utils": "^4.12.0"
     },
     "peerDependencies": {
         "@google-cloud/pubsub": "^6.3.2",
-        "@message-queue-toolkit/core": ">=28.0.0",
+        "@message-queue-toolkit/core": ">=29.0.0",
         "zod": "^4.5.0"
     },
     "devDependencies": {

@@ -1,6 +1,6 @@
 import type { S3 } from '@aws-sdk/client-s3'
 import type { Message, SQSClient } from '@aws-sdk/client-sqs'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type {
   MultiPayloadStoreConfig,
   OffloadedPayloadPointerPayload,

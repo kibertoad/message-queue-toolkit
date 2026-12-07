@@ -1,4 +1,4 @@
-import type { Either } from '@lokalise/node-core'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import { MessageInvalidFormatError } from '@message-queue-toolkit/core'
 import type { PubSubMessage } from '../types/MessageTypes.ts'
 

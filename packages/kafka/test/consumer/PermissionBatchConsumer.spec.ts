@@ -86,7 +86,7 @@ describe('PermissionBatchConsumer', () => {
 
       // When - Then
       await expect(consumer.init()).rejects.toThrowErrorMatchingInlineSnapshot(
-        '[InternalError: Consumer init failed]',
+        `[InternalError<KAFKA_CONSUMER_INIT_ERROR>: Consumer init failed]`,
       )
     })
 
@@ -96,7 +96,7 @@ describe('PermissionBatchConsumer', () => {
 
       // When - Then
       await expect(consumer.init()).rejects.toThrowErrorMatchingInlineSnapshot(
-        '[InternalError: Consumer init failed]',
+        `[InternalError<KAFKA_CONSUMER_INIT_ERROR>: Consumer init failed]`,
       )
     })
 

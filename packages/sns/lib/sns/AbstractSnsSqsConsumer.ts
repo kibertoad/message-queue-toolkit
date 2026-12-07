@@ -1,6 +1,7 @@
 import type { SNSClient } from '@aws-sdk/client-sns'
 import type { STSClient } from '@aws-sdk/client-sts'
-import { type Either, InternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
+import type { Either } from '@lokalise/universal-ts-utils/either'
 import type {
   MessageInvalidFormatError,
   MessageValidationError,
@@ -130,8 +131,8 @@ export abstract class AbstractSnsSqsConsumer<
       : options.subscriptionConfig
 
     if (this.reuseConsumerDeadLetterQueueForSubscription && !options.deadLetterQueue) {
-      throw new InternalError({
-        errorCode: 'invalid_subscription_dlq_configuration',
+      throw InternalError.create({
+        code: 'invalid_subscription_dlq_configuration',
         message:
           'subscriptionDeadLetterQueue.reuseConsumerDeadLetterQueue requires deadLetterQueue to be configured',
       })
@@ -345,8 +346,8 @@ function withoutManagedRedrivePolicy(
     subscriptionConfig.managedAttributes?.includes('RedrivePolicy') ||
     subscriptionConfig.Attributes?.RedrivePolicy
   ) {
-    throw new InternalError({
-      errorCode: 'invalid_subscription_dlq_configuration',
+    throw InternalError.create({
+      code: 'invalid_subscription_dlq_configuration',
       message:
         'subscriptionDeadLetterQueue.reuseConsumerDeadLetterQueue sets the subscription RedrivePolicy, so subscriptionConfig must not manage it',
     })

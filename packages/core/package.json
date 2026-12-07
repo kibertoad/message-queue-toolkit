@@ -28,7 +28,7 @@
         "node": ">=24.13.1"
     },
     "dependencies": {
-        "@lokalise/node-core": "^14.12.0",
+        "@lokalise/errors": "^2.2.0",
         "@lokalise/observability": "^1.0.0",
         "@lokalise/universal-ts-utils": "^4.12.0",
         "@message-queue-toolkit/schemas": ">=7.2.0 <9.0.0",

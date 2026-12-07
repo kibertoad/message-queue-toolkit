@@ -1,7 +1,7 @@
 import type { Transform } from 'node:stream'
 import { PassThrough } from 'node:stream'
 import { ReceiveMessageCommand, SendMessageCommand } from '@aws-sdk/client-sqs'
-import { waitAndRetry } from '@lokalise/node-core'
+import { waitAndRetry } from '@lokalise/universal-ts-utils/waitAndRetry'
 import type { MessageCodecHandler } from '@message-queue-toolkit/core'
 import {
   buildCodecEnvelope,

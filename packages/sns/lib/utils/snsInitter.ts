@@ -1,7 +1,7 @@
 import type { CreateTopicCommandInput, SNSClient } from '@aws-sdk/client-sns'
 import type { CreateQueueCommandInput, SQSClient } from '@aws-sdk/client-sqs'
 import type { STSClient } from '@aws-sdk/client-sts'
-import { InternalError, isError, isInternalError } from '@lokalise/node-core'
+import { InternalError } from '@lokalise/errors'
 import type {
   DeletionConfig,
   ExtraParams,
@@ -120,7 +120,7 @@ async function waitForOrCheckResource<T>(
 
   const checkResult = await checkFn()
   if (!checkResult.isAvailable) {
-    throw new InternalError({ errorCode: RESOURCE_NOT_FOUND_ERROR_CODE, message: notFoundMessage })
+    throw InternalError.create({ code: RESOURCE_NOT_FOUND_ERROR_CODE, message: notFoundMessage })
   }
 
   return checkResult.result
@@ -419,7 +419,7 @@ export async function initSnsSqs(
   try {
     return await resolve({ checkLocatedTopic: true })
   } catch (err) {
-    if (!isInternalError(err) || err.errorCode !== RESOURCE_NOT_FOUND_ERROR_CODE) throw err
+    if (!InternalError.isInstance(err) || err.code !== RESOURCE_NOT_FOUND_ERROR_CODE) throw err
 
     extraParams?.logger?.info({
       message: 'SNS/SQS resources not immediately available, resolving them in background',
@@ -430,7 +430,7 @@ export async function initSnsSqs(
   resolve({ polling: startupResourcePolling, checkLocatedTopic: true })
     .then((result) => extraParams?.onResourcesReady?.(result))
     .catch((err) => {
-      const error = isError(err) ? err : new Error(String(err))
+      const error = Error.isError(err) ? err : new Error(String(err))
       extraParams?.logger?.error({
         message: 'Background SNS/SQS resources resolution failed',
         error,

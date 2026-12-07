@@ -1,4 +1,6 @@
-import { FsReadableProvider } from '@lokalise/node-core'
+import { createReadStream, createWriteStream } from 'node:fs'
+import { rm, stat } from 'node:fs/promises'
+import { pipeline } from 'node:stream/promises'
 import { JsonStreamStringify } from 'json-stream-stringify'
 import { tmpNameSync } from 'tmp'
 
@@ -17,16 +19,14 @@ export class JsonStreamStringifySerializer implements PayloadSerializer {
   }
 
   async serialize(payload: unknown) {
-    const fsReadableProvider = await FsReadableProvider.persistReadableToFs({
-      sourceReadable: new JsonStreamStringify(payload),
-      targetFile: this.temporaryFilePathResolver(),
-    })
+    const targetFile = this.temporaryFilePathResolver()
+    await pipeline(new JsonStreamStringify(payload), createWriteStream(targetFile))
 
     return {
-      value: await fsReadableProvider.createStream(),
-      size: await fsReadableProvider.getContentLength(),
+      value: createReadStream(targetFile),
+      size: (await stat(targetFile)).size,
       destroy: async () => {
-        await fsReadableProvider.destroy()
+        await rm(targetFile, { force: true })
       },
     }
   }
