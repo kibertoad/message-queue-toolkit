@@ -52,11 +52,11 @@ importers:
         specifier: ^2.4.3
         version: 2.4.3
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -119,11 +119,11 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -186,11 +186,11 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1(supports-color@7.2.0)
@@ -277,11 +277,11 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       rimraf:
         specifier: ^6.1.4
         version: 6.1.4
@@ -539,11 +539,11 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       fauxqs:
         specifier: ^2.15.0
         version: 2.15.0(typescript@7.0.2)
@@ -612,11 +612,11 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       awilix:
-        specifier: ^14.0.0
-        version: 14.0.0
+        specifier: ^14.0.1
+        version: 14.0.1
       awilix-manager:
         specifier: ^7.2.0
-        version: 7.2.0(awilix@14.0.0)
+        version: 7.2.0(awilix@14.0.1)
       fauxqs:
         specifier: ^2.15.0
         version: 2.15.0(typescript@7.0.2)
@@ -1624,8 +1624,8 @@ packages:
     peerDependencies:
       awilix: '>=9.0.0'
 
-  awilix@14.0.0:
-    resolution: {integrity: sha512-YoTSDD1k/GpyD0V9qt3IYAwXS0QM/GO5qdEBi/bZEys3LBR2hjSon8G/TseFrfA1vvDDa6VBqHNCo7hiPnKvOQ==}
+  awilix@14.0.1:
+    resolution: {integrity: sha512-aqAc8megBo21HXsvKNuho6i42k0JpmSO3I1A56Se5mv0QG8Yeu6L3FY7tSDDJnS/8q9d63nEF4U58LjIdDyekg==}
     engines: {node: '>=20.0.0'}
 
   balanced-match@4.0.4:
@@ -3669,11 +3669,11 @@ snapshots:
       '@fastify/error': 4.2.0
       fastq: 1.20.3
 
-  awilix-manager@7.2.0(awilix@14.0.0):
+  awilix-manager@7.2.0(awilix@14.0.1):
     dependencies:
-      awilix: 14.0.0
+      awilix: 14.0.1
 
-  awilix@14.0.0:
+  awilix@14.0.1:
     dependencies:
       fast-glob: 3.3.3
 
