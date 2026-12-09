@@ -40,8 +40,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@types/amqplib':
-        specifier: 0.10.8
-        version: 0.10.8
+        specifier: 2.2.1
+        version: 2.2.1
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -49,8 +49,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       amqplib:
-        specifier: ^2.3.1
-        version: 2.3.1
+        specifier: ^2.4.3
+        version: 2.4.3
       awilix:
         specifier: ^14.0.0
         version: 14.0.0
@@ -1330,8 +1330,9 @@ packages:
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
 
-  '@types/amqplib@0.10.8':
-    resolution: {integrity: sha512-vtDp8Pk1wsE/AuQ8/Rgtm6KUZYqcnTgNvEHwzCkX8rL7AGsC6zqAfKAAJhUZXFhM/Pp++tbnUHiam/8vVpPztA==}
+  '@types/amqplib@2.2.1':
+    resolution: {integrity: sha512-P/mqQzKg3EGkgYGlYCVxukVFbUUq9tQVMACF273hSzfdh2KLa2KswNSRz/TYUxeHUDWdXlEdImMpPEtkwbSHNQ==}
+    deprecated: This is a stub types definition. amqplib provides its own type definitions, so you do not need this installed.
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1529,8 +1530,8 @@ packages:
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
 
-  amqplib@2.3.1:
-    resolution: {integrity: sha512-0njHPLSE/xJUBeLWGgzniMuzTeyUt3o7WmAJobBlbSnvOTe9l5PxrlA+5iZW8spKteijDnkIZI81zAFV2Wzulw==}
+  amqplib@2.4.3:
+    resolution: {integrity: sha512-WWdpwphKYa2UxVYXqN1QjBdgs5j7pcGPmmLqz+wcvyRdp7bsM+SWP17wMFvYepziVseGLutYsvlV7tnjg/9W0Q==}
     engines: {node: '>=18'}
 
   ansi-regex@5.0.1:
@@ -3336,9 +3337,9 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@types/amqplib@0.10.8':
+  '@types/amqplib@2.2.1':
     dependencies:
-      '@types/node': 26.6.11
+      amqplib: 2.4.3
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3467,7 +3468,7 @@ snapshots:
       json-schema-traverse: 1.0.0
       require-from-string: 2.0.2
 
-  amqplib@2.3.1: {}
+  amqplib@2.4.3: {}
 
   ansi-regex@5.0.1: {}
 
