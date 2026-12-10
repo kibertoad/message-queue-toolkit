@@ -48,7 +48,7 @@
         "@lokalise/tsconfig": "^5.0.0",
         "@message-queue-toolkit/core": "workspace:*",
         "@message-queue-toolkit/gcs-payload-store": "workspace:*",
-        "@message-queue-toolkit/redis-message-deduplication-store": "*",
+        "@message-queue-toolkit/redis-message-deduplication-store": "workspace:*",
         "@message-queue-toolkit/schemas": "*",
         "@types/node": "^26.6.11",
         "@vitest/coverage-v8": "^5.1.2",
