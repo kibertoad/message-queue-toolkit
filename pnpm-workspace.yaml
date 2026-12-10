@@ -14,9 +14,6 @@ allowBuilds:
 # the exemption.
 minimumReleaseAgeExclude:
   - '@platformatic/kafka@2.16.0'
-  # First stable release of the package that replaces @lokalise/node-core's logging, error reporting
-  # and tracing contracts.
-  - '@lokalise/observability@1.0.0'
   # Kept on one AWS SDK line across the workspace. Mixed versions resolve duplicate
   # `@aws-sdk/core` and `@smithy/types` copies, which makes the SNS/SQS payload-store test types
   # mutually unassignable.
@@ -26,6 +23,7 @@ minimumReleaseAgeExclude:
   # Matches real AWS when clearing subscription attributes: rejects an empty RedrivePolicy, removes
   # it when AttributeValue is omitted, and drops FilterPolicy once it is set to an empty string.
   - 'fauxqs@2.12.1'
+  - '@lokalise/*'
 
 # Hoist all dependencies to the workspace root to preserve npm-compatible
 # resolution behavior for transitive deps used directly in test files.
