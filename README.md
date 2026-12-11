@@ -6,8 +6,7 @@
 
 Useful utilities, interfaces and base classes for message queue handling.
 
-> **Note:** Node.js 20 is no longer officially supported. It is likely to work, but we are no longer maintaining it.
-Please use a later version of Node.js.
+> **Note:** `core`, `amqp`, `gcp-pubsub`, `kafka`, `outbox-core`, `sns` and `sqs` require Node.js 24.13.1 or later, as declared in their `engines` field.
 
 ## Overview
 
