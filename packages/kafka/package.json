@@ -54,7 +54,7 @@
         "@lokalise/errors": "^2.2.0",
         "@lokalise/observability": "^1.0.0",
         "@lokalise/universal-ts-utils": "^4.12.0",
-        "@platformatic/kafka": "^2.16.0"
+        "@platformatic/kafka": "^2.20.0"
     },
     "peerDependencies": {
         "@message-queue-toolkit/core": ">=27.0.0",
