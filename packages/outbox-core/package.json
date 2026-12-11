@@ -24,8 +24,11 @@
         "lint:fix": "biome check --write .",
         "prepublishOnly": "pnpm run lint && pnpm run build"
     },
+    "engines": {
+        "node": ">=24.13.1"
+    },
     "dependencies": {
-        "@lokalise/background-jobs-common": "^17.0.2",
+        "@lokalise/background-jobs-common": "^19.1.0",
         "@supercharge/promise-pool": "^3.3.0",
         "uuidv7": "^1.2.1"
     },
