@@ -177,8 +177,8 @@ importers:
         specifier: workspace:*
         version: link:../redis-message-deduplication-store
       '@message-queue-toolkit/schemas':
-        specifier: '*'
-        version: 7.2.0(zod@4.6.7)
+        specifier: workspace:*
+        version: link:../schemas
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
