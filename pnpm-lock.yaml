@@ -156,8 +156,8 @@ importers:
         specifier: ^2.5.15
         version: 2.5.15
       '@google-cloud/pubsub':
-        specifier: ^6.3.2
-        version: 6.3.2(supports-color@7.2.0)
+        specifier: ^6.5.0
+        version: 6.5.0(supports-color@7.2.0)
       '@google-cloud/storage':
         specifier: ^8.4.0
         version: 8.4.0(supports-color@7.2.0)
@@ -898,8 +898,8 @@ packages:
     resolution: {integrity: sha512-HlBt8JEceIJX9pgikVavq+6umuiEqc1loRwPPJgE8WNiRx1IgAyk9ohhwXwskFbPdzScpb/NKnSQOPy6lJYLFA==}
     engines: {node: '>=22'}
 
-  '@google-cloud/pubsub@6.3.2':
-    resolution: {integrity: sha512-Ym0Qsu4dep1Pn/m14QHABE5gJ6PyysrpbMXGlgerFRKmxE5E9O0Drxi24qA+/vYqC5bNQUR9+ua0IyvT+CS4fA==}
+  '@google-cloud/pubsub@6.5.0':
+    resolution: {integrity: sha512-4E38PMp3WbZyso7lH6VHeTU8HVIX9nqVx6KNZ2JZiWdqno+BQHC4CMcMznhq3HOHRGkFv0G1xiu0+/RhBTv/hA==}
     engines: {node: '>=22'}
 
   '@google-cloud/storage@8.4.0':
@@ -3048,7 +3048,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@google-cloud/pubsub@6.3.2(supports-color@7.2.0)':
+  '@google-cloud/pubsub@6.5.0(supports-color@7.2.0)':
     dependencies:
       '@google-cloud/paginator': 7.2.0
       '@google-cloud/precise-date': 6.2.1
