@@ -18,8 +18,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -76,8 +76,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -146,8 +146,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -246,8 +246,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -487,8 +487,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -569,8 +569,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0(zod@4.6.7)
       '@lokalise/observability':
-        specifier: ^1.0.0
-        version: 1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
+        specifier: ^1.2.0
+        version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
       '@lokalise/universal-ts-utils':
         specifier: ^4.12.0
         version: 4.12.0
@@ -966,22 +966,6 @@ packages:
 
   '@lokalise/id-utils@3.0.1':
     resolution: {integrity: sha512-XgqjroAQi1RAEi2bRvC/7Fc/jM9UpFL1i+Wi1dJLJ0RwwJU/5lNtqv6XnkcHEWIwMTwbGulqvp0yHaZ8biEsaA==}
-
-  '@lokalise/observability@1.0.0':
-    resolution: {integrity: sha512-OcK1PURtz7Xw4wBAzzAandTjqHQ8k+aSIoHyRSJoDudqhCAMM7fHy4AwTstS+qq6Jj4UiQJRQeK1Sec3O2TXIg==}
-    engines: {node: '>=24.13.1'}
-    peerDependencies:
-      '@bugsnag/node': ^9.1.0
-      '@opentelemetry/api': '>=1.9.0'
-      dd-trace: '>=5.0.0'
-      pino: '>=9.14.0'
-    peerDependenciesMeta:
-      '@bugsnag/node':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-      dd-trace:
-        optional: true
 
   '@lokalise/observability@1.2.0':
     resolution: {integrity: sha512-IOSr1hru72PbHPiQG+g32dWHmDiVOA8JRtqYP1O/YJ90GF+Ut4/ixn381gc+reg7wfkqlKBrDKxK3HRdWABlGA==}
@@ -3156,15 +3140,6 @@ snapshots:
       ulid-uuid-converter: 1.0.4
       ulidx: 2.4.1
       uuidv7: 1.2.1
-
-  '@lokalise/observability@1.0.0(@opentelemetry/api@1.9.1)(pino@10.3.1)':
-    dependencies:
-      pino: 10.3.1
-      pino-pretty: 13.2.0
-      safe-stable-stringify: 3.0.1
-      toad-cache: 3.7.4
-    optionalDependencies:
-      '@opentelemetry/api': 1.9.1
 
   '@lokalise/observability@1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)':
     dependencies:
