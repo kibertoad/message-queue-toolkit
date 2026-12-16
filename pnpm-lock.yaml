@@ -252,8 +252,8 @@ importers:
         specifier: ^4.12.0
         version: 4.12.0
       '@platformatic/kafka':
-        specifier: ^2.20.0
-        version: 2.20.0(supports-color@7.2.0)
+        specifier: ^2.21.0
+        version: 2.21.0(supports-color@7.2.0)
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5.15
@@ -1179,8 +1179,8 @@ packages:
     resolution: {integrity: sha512-EhSFuWB7UJ5rRu0BWHo7p/fkiNbPAR4WMTtxoLLy24LsjT4Zae3Z6q/rY+TT0sqhr8OKaveTbEwsceJobD2FOQ==}
     engines: {node: '>= 22.19.0'}
 
-  '@platformatic/kafka@2.20.0':
-    resolution: {integrity: sha512-4xDLiPu6Jjz1nivf8YhIGWKwPNSkSTX3GQRFfbc1QXy73VX+xzcP026Pfqjgj+iuL9FEMm7zP0qEsIHl6BAs+Q==}
+  '@platformatic/kafka@2.21.0':
+    resolution: {integrity: sha512-S1G68s3axJN0L5X27e/Mv+u1hZimFmtQZWOTK4OxKetwK3+rpldPLjo6xLFkjMlV4SvGhAKieKiQxVXx3FZo2g==}
     engines: {node: '>= 22.22.0 || >= 24.6.0'}
 
   '@platformatic/wasm-utils@0.5.0':
@@ -3299,7 +3299,7 @@ snapshots:
     dependencies:
       buffer: 6.0.3
 
-  '@platformatic/kafka@2.20.0(supports-color@7.2.0)':
+  '@platformatic/kafka@2.21.0(supports-color@7.2.0)':
     dependencies:
       '@platformatic/dynamic-buffer': 0.6.0
       '@platformatic/wasm-utils': 0.5.0
