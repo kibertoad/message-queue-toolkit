@@ -47,7 +47,7 @@
         "@lokalise/tsconfig": "^5.0.0",
         "@message-queue-toolkit/core": "workspace:*",
         "@types/amqplib": "2.2.1",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "@vitest/coverage-v8": "^5.1.2",
         "amqplib": "^2.4.4",
         "awilix": "^14.0.1",
