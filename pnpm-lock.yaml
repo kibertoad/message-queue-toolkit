@@ -497,7 +497,7 @@ importers:
         version: 7.2.0(zod@4.6.7)
       sqs-consumer:
         specifier: ^15.0.5
-        version: 15.0.5(@aws-sdk/client-sqs@3.1187.0)(supports-color@7.2.0)
+        version: 15.0.5(@aws-sdk/client-sqs@3.1191.0)(supports-color@7.2.0)
     devDependencies:
       '@aws-sdk/client-s3':
         specifier: ^3.1192.0
@@ -506,8 +506,8 @@ importers:
         specifier: ^3.1188.0
         version: 3.1188.0
       '@aws-sdk/client-sqs':
-        specifier: ^3.1187.0
-        version: 3.1187.0
+        specifier: ^3.1191.0
+        version: 3.1191.0
       '@aws-sdk/client-sts':
         specifier: ^3.1191.0
         version: 3.1191.0
@@ -576,14 +576,14 @@ importers:
         version: 4.12.0
       sqs-consumer:
         specifier: ^15.0.5
-        version: 15.0.5(@aws-sdk/client-sqs@3.1187.0)(supports-color@7.2.0)
+        version: 15.0.5(@aws-sdk/client-sqs@3.1191.0)(supports-color@7.2.0)
     devDependencies:
       '@aws-sdk/client-s3':
         specifier: ^3.1192.0
         version: 3.1192.0
       '@aws-sdk/client-sqs':
-        specifier: ^3.1187.0
-        version: 3.1187.0
+        specifier: ^3.1191.0
+        version: 3.1191.0
       '@biomejs/biome':
         specifier: ^2.5.15
         version: 2.5.15
@@ -650,8 +650,8 @@ packages:
     resolution: {integrity: sha512-K3fQieQNpVvfF3m14HnE4Dq/24W3rE/tDzrZQCwPr7GEjoV6TNt6JAq3MOn++iTucwbWCYBnJi7+dsyfcAbEbg==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-sqs@3.1187.0':
-    resolution: {integrity: sha512-+aLADf0nGDlZ3O7q2ZQUzIiANDB5WYyj3RxOSgAF2VlXht4QpbhC5zo2YiHRHBs36HXqgLqiHTF5+DeirV7h6w==}
+  '@aws-sdk/client-sqs@3.1191.0':
+    resolution: {integrity: sha512-E+9eBU1XQuwogPFkd+D0IDwHr9Y8aUyT16GOVFfAzwkoxixSF3+i34+fVyIT8S4qyLFgyTwJYN4qjsK/+zmjUA==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-sts@3.1191.0':
@@ -680,10 +680,6 @@ packages:
 
   '@aws-sdk/credential-provider-env@3.972.90':
     resolution: {integrity: sha512-0BLXbJUQU/qSJYb5fOiP2LaQyc0yZF7b7Si080EOHGpyoYPS3KmDJAUOaco2wEi+YyLSlDF0FCad7yHo/3xPog==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-http@3.972.90':
-    resolution: {integrity: sha512-/LPa/r97SuTV7rmNn1T9oJAOlqi/okigvNp5I5S0LTHlJD6JSbG6tCev8ICew8HyzardwuHSOygXxDWDLLoLLQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-http@3.972.91':
@@ -720,10 +716,6 @@ packages:
 
   '@aws-sdk/credential-provider-login@3.973.1':
     resolution: {integrity: sha512-xSFwheGCy2azC0WNhORaSNvqjhkB28Mi9gVFZ0tu+JYYP3pHoLRe/oVedQoJLFwotTb8La6WR3WtggmtlQURNg==}
-    engines: {node: '>=20.0.0'}
-
-  '@aws-sdk/credential-provider-node@3.972.101':
-    resolution: {integrity: sha512-dYlRb0q3I8o8MUkU1t5RW6zJh4IHXmOT/swLkHEKOQPgufAqVIKLSMNMkD4pIejnXmBbbnaezT4AC9RjRlP+nQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/credential-provider-node@3.972.102':
@@ -2685,13 +2677,13 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
-  '@aws-sdk/client-sqs@3.1187.0':
+  '@aws-sdk/client-sqs@3.1191.0':
     dependencies:
-      '@aws-sdk/core': 3.981.4
-      '@aws-sdk/credential-provider-node': 3.972.101
+      '@aws-sdk/core': 3.982.1
+      '@aws-sdk/credential-provider-node': 3.973.1
       '@aws-sdk/middleware-sdk-sqs': 3.972.52
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/fetch-http-handler': 5.8.1
       '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
@@ -2714,7 +2706,7 @@ snapshots:
       '@aws-sdk/types': 3.975.2
       '@aws-sdk/xml-builder': 3.972.45
       '@aws/lambda-invoke-store': 0.3.0
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/signature-v4': 5.7.6
       '@smithy/types': 4.21.0
       bowser: 2.14.1
@@ -2725,7 +2717,7 @@ snapshots:
       '@aws-sdk/types': 3.975.2
       '@aws-sdk/xml-builder': 3.972.45
       '@aws/lambda-invoke-store': 0.3.0
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/signature-v4': 5.7.6
       '@smithy/types': 4.21.0
       bowser: 2.14.1
@@ -2763,16 +2755,6 @@ snapshots:
       '@aws-sdk/core': 3.982.1
       '@aws-sdk/types': 3.975.2
       '@smithy/core': 3.43.2
-      '@smithy/types': 4.21.0
-      tslib: 2.8.1
-
-  '@aws-sdk/credential-provider-http@3.972.90':
-    dependencies:
-      '@aws-sdk/core': 3.982.1
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.2
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
@@ -2881,20 +2863,6 @@ snapshots:
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
-  '@aws-sdk/credential-provider-node@3.972.101':
-    dependencies:
-      '@aws-sdk/credential-provider-env': 3.972.88
-      '@aws-sdk/credential-provider-http': 3.972.90
-      '@aws-sdk/credential-provider-ini': 3.973.35
-      '@aws-sdk/credential-provider-process': 3.972.88
-      '@aws-sdk/credential-provider-sso': 3.973.32
-      '@aws-sdk/credential-provider-web-identity': 3.972.94
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
-      '@smithy/credential-provider-imds': 4.6.0
-      '@smithy/types': 4.21.0
-      tslib: 2.8.1
-
   '@aws-sdk/credential-provider-node@3.972.102':
     dependencies:
       '@aws-sdk/credential-provider-env': 3.972.88
@@ -2904,14 +2872,14 @@ snapshots:
       '@aws-sdk/credential-provider-sso': 3.973.32
       '@aws-sdk/credential-provider-web-identity': 3.972.94
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
   '@aws-sdk/credential-provider-node@3.973.0':
     dependencies:
-      '@aws-sdk/core': 3.982.0
+      '@aws-sdk/core': 3.982.1
       '@aws-sdk/credential-provider-env': 3.972.89
       '@aws-sdk/credential-provider-http': 3.973.0
       '@aws-sdk/credential-provider-ini': 3.974.0
@@ -2919,7 +2887,7 @@ snapshots:
       '@aws-sdk/credential-provider-sso': 3.974.0
       '@aws-sdk/credential-provider-web-identity': 3.973.0
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/credential-provider-imds': 4.6.0
       '@smithy/types': 4.21.0
       tslib: 2.8.1
@@ -3032,7 +3000,7 @@ snapshots:
   '@aws-sdk/middleware-sdk-sqs@3.972.52':
     dependencies:
       '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.42.0
+      '@smithy/core': 3.43.2
       '@smithy/types': 4.21.0
       tslib: 2.8.1
 
@@ -3991,7 +3959,7 @@ snapshots:
     dependencies:
       '@aws-sdk/client-s3': 3.1192.0
       '@aws-sdk/client-sns': 3.1188.0
-      '@aws-sdk/client-sqs': 3.1187.0
+      '@aws-sdk/client-sqs': 3.1191.0
       '@fastify/cors': 11.3.0
       '@smithy/node-http-handler': 4.14.2
       fastify: 5.12.1
@@ -4557,9 +4525,9 @@ snapshots:
 
   split2@4.2.0: {}
 
-  sqs-consumer@15.0.5(@aws-sdk/client-sqs@3.1187.0)(supports-color@7.2.0):
+  sqs-consumer@15.0.5(@aws-sdk/client-sqs@3.1191.0)(supports-color@7.2.0):
     dependencies:
-      '@aws-sdk/client-sqs': 3.1187.0
+      '@aws-sdk/client-sqs': 3.1191.0
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
