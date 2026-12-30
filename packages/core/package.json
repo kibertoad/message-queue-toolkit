@@ -52,7 +52,7 @@
         "awilix": "^14.0.2",
         "awilix-manager": "^7.2.0",
         "rimraf": "^6.1.4",
-        "typescript": "^7.0.2",
+        "typescript": "^7.1.2",
         "vitest": "^5.1.2",
         "zod": "^4.6.7"
     },
