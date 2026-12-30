@@ -15,8 +15,8 @@ importers:
   packages/amqp:
     dependencies:
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -73,8 +73,8 @@ importers:
   packages/core:
     dependencies:
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -143,8 +143,8 @@ importers:
         specifier: ^1.14.7
         version: 1.14.7
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -243,8 +243,8 @@ importers:
   packages/kafka:
     dependencies:
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -484,8 +484,8 @@ importers:
   packages/sns:
     dependencies:
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -566,8 +566,8 @@ importers:
   packages/sqs:
     dependencies:
       '@lokalise/errors':
-        specifier: ^2.2.0
-        version: 2.2.0(zod@4.6.7)
+        specifier: ^2.3.0
+        version: 2.3.0(zod@4.6.7)
       '@lokalise/observability':
         specifier: ^1.2.0
         version: 1.2.0(@opentelemetry/api@1.9.1)(pino@10.3.1)
@@ -1040,11 +1040,6 @@ packages:
 
   '@lokalise/biome-config@3.1.1':
     resolution: {integrity: sha512-B0VeqoX/PeVOIEgZhmnOIAFo9w8MV+MRdDue6lO7LnIjNB92vz+0onRV0v4RY2oACXoxVS3B2CfIzLbBpmbpQQ==}
-
-  '@lokalise/errors@2.2.0':
-    resolution: {integrity: sha512-ZLwLeNhKHTgFAvokE10CfxkIIK+iPmU1BBpHU2PsHjSkHGZLtnVmMxAVoinYTLC74Lctj8HsviYIHpkQfkOMXg==}
-    peerDependencies:
-      zod: ^4.0.0
 
   '@lokalise/errors@2.3.0':
     resolution: {integrity: sha512-lilaHbn7oxcml0aKeJMEVcxNsUntM971hTRZG0zuzDL/Mpwdf/ZkRavyYjVFGgPJ+SJ1RZTspiAIlvyCJoHndA==}
@@ -3452,10 +3447,6 @@ snapshots:
       - supports-color
 
   '@lokalise/biome-config@3.1.1': {}
-
-  '@lokalise/errors@2.2.0(zod@4.6.7)':
-    dependencies:
-      zod: 4.6.7
 
   '@lokalise/errors@2.3.0(zod@4.6.7)':
     dependencies:

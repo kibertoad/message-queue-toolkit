@@ -31,7 +31,7 @@
     },
     "dependencies": {
         "@grpc/grpc-js": "^1.14.7",
-        "@lokalise/errors": "^2.2.0",
+        "@lokalise/errors": "^2.3.0",
         "@lokalise/observability": "^1.2.0",
         "@lokalise/universal-ts-utils": "^4.12.0"
     },
