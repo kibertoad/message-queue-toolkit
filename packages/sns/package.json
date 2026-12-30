@@ -31,7 +31,7 @@
         "prepublishOnly": "pnpm run lint && pnpm run build"
     },
     "dependencies": {
-        "@lokalise/errors": "^2.2.0",
+        "@lokalise/errors": "^2.3.0",
         "@lokalise/observability": "^1.2.0",
         "@lokalise/universal-ts-utils": "^4.12.0",
         "sqs-consumer": "^15.0.5"
