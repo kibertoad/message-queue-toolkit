@@ -332,8 +332,8 @@ importers:
   packages/outbox-core:
     dependencies:
       '@lokalise/background-jobs-common':
-        specifier: ^19.1.0
-        version: 19.1.0(@opentelemetry/api@1.9.1)(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)
+        specifier: ^19.1.1
+        version: 19.1.1(@opentelemetry/api@1.9.1)(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)
       '@supercharge/promise-pool':
         specifier: ^3.3.0
         version: 3.3.0
@@ -984,8 +984,8 @@ packages:
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
 
-  '@lokalise/background-jobs-common@19.1.0':
-    resolution: {integrity: sha512-Kjuih9d8htP2qG7qc/PpXXjIL1Yeo9dMr2eFg6rNVWWqueWu91F45bCcZaRoN2BXrMhUS4C3DAFUVgYywF++FA==}
+  '@lokalise/background-jobs-common@19.1.1':
+    resolution: {integrity: sha512-IwaUlJ19jbgCU8nPMIIzjNDFWFmqx5v6HHUGaGIG9zhefbjLxVwJ1m7eguxAQF9eSADJB6o6klO0sLcSwCNCxg==}
     engines: {node: '>=24.13.1'}
     peerDependencies:
       bullmq: ^5.28.2 || ^6.0.0
@@ -3266,7 +3266,7 @@ snapshots:
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
-  '@lokalise/background-jobs-common@19.1.0(@opentelemetry/api@1.9.1)(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)':
+  '@lokalise/background-jobs-common@19.1.1(@opentelemetry/api@1.9.1)(bullmq@5.76.8(supports-color@7.2.0))(ioredis@6.0.0(supports-color@7.2.0))(pino@10.3.1)(supports-color@7.2.0)(toad-scheduler@4.2.0)(zod@4.6.7)':
     dependencies:
       '@lokalise/errors': 2.3.0(zod@4.6.7)
       '@lokalise/id-utils': 3.0.1
