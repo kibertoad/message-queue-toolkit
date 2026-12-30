@@ -55,7 +55,7 @@
         "awilix": "^14.0.2",
         "awilix-manager": "^7.2.0",
         "ioredis": "^5.11.1",
-        "rimraf": "^6.1.4",
+        "rimraf": "^6.1.6",
         "typescript": "^7.1.2",
         "vitest": "^5.1.2",
         "zod": "^4.6.7"
